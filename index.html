@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoWaste — Mobile Prototype</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      height: 760px;
+      max-height: 92vh;
+      background: #f8fafc;
+      border-radius: 36px;
+      border: 8px solid #1e293b;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .topbar {
+      background: #14532d;
+      color: #fff;
+      padding: 16px 18px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar span { font-size: 12px; opacity: .85; font-weight: 500; }
+    .content {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15,23,42,.06);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15px; color: #0f172a; }
+    .card p { margin: 0 0 10px; font-size: 13px; color: #475569; line-height: 1.4; }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    input[type="number"] {
+      width: 90px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button.btn {
+      background: #15803d;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn.secondary { background: #e2e8f0; color: #0f172a; }
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+    }
+    .nav button {
+      border: 0;
+      background: transparent;
+      padding: 12px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .nav button.active { color: #15803d; background: #f0fdf4; }
+    .hidden { display: none; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin: 8px 0;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <div>NoWaste</div>
+      <span>Vaud & Neuchâtel · Pilot</span>
+    </div>
+
+    <div class="content">
+      <!-- Tab 1: Forecast & Stock -->
+      <div id="tab-prep">
+        <div class="card">
+          <div class="badge">Human-in-the-Loop AI</div>
+          <h3>Morning Batch Suggestion</h3>
+          <p>Suggested croissants for today (sunny, mild weather): <strong><span id="suggested-val">120</span> units</strong></p>
+          <div class="row">
+            <label style="font-size:12px;color:#334155;">Edit qty:</label>
+            <input type="number" id="qty-input" value="120" min="0" />
+            <button class="btn" onclick="saveQty()">Approve</button>
+          </div>
+          <p id="status-msg" style="margin-top:8px;font-size:12px;color:#15803d;"></p>
+        </div>
+
+        <div class="card">
+          <div class="badge">FIFO Expiry Alert</div>
+          <h3>Butter & Cream Batches</h3>
+          <p>Batch #B-104 (18 kg butter) expires in 2 days — prioritize in today's prep.</p>
+          <p>Delivery invoice scanned via OCR: +45 kg flour logged.</p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Autocontrôle -->
+      <div id="tab-hygiene" class="hidden">
+        <div class="card">
+          <div class="badge">LDAl Art. 26</div>
+          <h3>Daily Autocontrôle</h3>
+          <p>Quick digital log replacing morning paper sheets.</p>
+          <label class="check-item"><input type="checkbox" checked /> Fridge #1 temperature checked (3.2°C)</label>
+          <label class="check-item"><input type="checkbox" checked /> Prep counter sanitized</label>
+          <label class="check-item"><input type="checkbox" /> Expiry labels verified (FIFO)</label>
+        </div>
+      </div>
+
+      <!-- Tab 3: Waste & ROI -->
+      <div id="tab-roi" class="hidden">
+        <div class="card">
+          <div class="badge">CHF Impact</div>
+          <h3>Monthly Waste & Plan Fit</h3>
+          <p>Estimated unsold/waste avoided: <strong>CHF 240 / mo</strong></p>
+          <p>Example tier: <strong>Essential (CHF 29/mo)</strong> or <strong>Pro (CHF 49/mo)</strong>, zero hardware.</p>
+          <button class="btn secondary" onclick="alert('Demo data for pitch presentation')">Demo Note</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button id="btn-prep" class="active" onclick="switchTab('prep')">Prep & FIFO</button>
+      <button id="btn-hygiene" onclick="switchTab('hygiene')">Hygiene</button>
+      <button id="btn-roi" onclick="switchTab('roi')">Waste & ROI</button>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      ['prep', 'hygiene', 'roi'].forEach(name => {
+        document.getElementById('tab-' + name).classList.toggle('hidden', name !== tab);
+        document.getElementById('btn-' + name).classList.toggle('active', name === tab);
+      });
+    }
+    function saveQty() {
+      const val = document.getElementById('qty-input').value;
+      document.getElementById('suggested-val').textContent = val;
+      document.getElementById('status-msg').textContent = 'Approved by owner: ' + val + ' units.';
+    }
+  </script>
+</body>
+</html>

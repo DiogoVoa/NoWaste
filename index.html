@@ -6,158 +6,285 @@
   <title>NoWaste — Romandie Food SME Co-Pilot Prototype</title>
   <style>
     :root {
-      --bg-outer: #0b1320;
-      --bg-app: #f4f7f5;
+      --bg-outer: #090f1a;
+      --bg-app: #f3f6f4;
       --surface: #ffffff;
-      --primary: #14532d;
-      --primary-2: #15803d;
-      --primary-soft: #dcfce7;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --alert-bg: #fee2e2;
-      --alert-text: #991b1b;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --green-dark: #14532d;
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-border: #fcd34d;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --red-border: #fca5a5;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --line: #e2e8f0;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg-outer) 70%);
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg-outer) 72%);
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 14px;
-      color: var(--text);
+      color: var(--ink);
     }
-    .phone-frame {
+
+    .phone {
+      position: relative;
       width: 100%;
-      max-width: 410px;
-      height: 820px;
+      max-width: 412px;
+      height: 830px;
       max-height: 94vh;
       background: var(--bg-app);
       border-radius: 38px;
       border: 9px solid #1e293b;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
-    .header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+
+    /* TOP BAR + USER BUTTON */
+    .topbar {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
       color: #fff;
-      padding: 14px 16px;
-    }
-    .header-top {
+      padding: 15px 16px 14px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-wrap .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.1;
+    }
+
+    .brand-wrap .sub {
+      font-size: 11.5px;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .user-btn {
+      display: flex;
       align-items: center;
       gap: 8px;
-    }
-    .brand { font-size: 17px; font-weight: 800; letter-spacing: 0.2px; }
-    .pill {
-      font-size: 11px;
-      background: rgba(255,255,255,0.18);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .sub-bar {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      opacity: 0.95;
-    }
-    select.segment-select {
-      background: rgba(255,255,255,0.16);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 6px 10px 6px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
-    select.segment-select option { color: #0f172a; background: #fff; }
-    .alert-banner {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      border-bottom: 1px solid #fde68a;
+
+    .user-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--green-dark);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
     }
-    .body-scroll {
+
+    .user-meta {
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .user-meta strong {
+      display: block;
+      font-size: 11.5px;
+    }
+
+    .user-meta span {
+      font-size: 10px;
+      opacity: 0.88;
+    }
+
+    /* SCROLL AREA */
+    .scroll-area {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
+      padding: 13px 13px 18px;
     }
+
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
+
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .card h3 { margin: 0; font-size: 14px; font-weight: 700; }
-    .badge {
-      font-size: 10px;
+
+    .card-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .chip {
+      font-size: 10.5px;
       font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      white-space: nowrap;
     }
-    .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
-    .badge.alert { background: var(--alert-bg); color: var(--alert-text); }
-    p.desc { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .kpi {
+
+    .chip.green { background: var(--green-soft); color: var(--green-dark); }
+    .chip.amber { background: var(--amber-soft); color: #92400e; }
+    .chip.red { background: var(--red-soft); color: var(--red); }
+    .chip.blue { background: var(--blue-soft); color: var(--blue); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .kpi-box {
       background: #f8fafc;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 9px;
+      padding: 9px 8px;
+      text-align: center;
     }
-    .kpi .lbl { font-size: 10.5px; color: var(--muted); }
-    .kpi .val { font-size: 15px; font-weight: 800; margin-top: 2px; color: var(--text); }
-    label.field-lbl { display: block; font-size: 11.5px; font-weight: 600; color: #334155; margin-bottom: 4px; }
-    input, select {
-      width: 100%;
+
+    .kpi-val { font-size: 15px; font-weight: 800; }
+    .kpi-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    /* EXPIRY GROUPS */
+    .expiry-group {
+      border-radius: 14px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .expiry-group:last-child { margin-bottom: 0; }
+
+    .group-today {
+      background: #fff5f5;
+      border-color: var(--red-border);
+    }
+
+    .group-week {
+      background: #fffbeb;
+      border-color: var(--amber-border);
+    }
+
+    .group-safe {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .group-today .group-header { color: var(--red); }
+    .group-week .group-header { color: #b45309; }
+    .group-safe .group-header { color: var(--green-dark); }
+
+    .expiry-item {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
       padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 13px;
-      background: #fff;
-      color: var(--text);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
     }
-    .field { margin-bottom: 9px; }
-    .btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
+
+    .expiry-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* HYGIENE CHECK / CASE */
+    .hygiene-case {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .check-case {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: #fff;
+      border: 1px solid var(--line);
+      margin-bottom: 7px;
       cursor: pointer;
     }
-    .btn-primary { background: var(--primary-2); color: #fff; }
-    .btn-outline { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; }
-    .btn-warn { background: #b45309; color: #fff; }
-    .btn-row { display: flex; gap: 8px; margin-top: 8px; }
-    .item-row {
+
+    .check-case:last-child { margin-bottom: 0; }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .check-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .list-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -165,480 +292,464 @@
       border-bottom: 1px solid #f1f5f9;
       font-size: 12.5px;
     }
-    .item-row:last-child { border-bottom: 0; }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 12.5px;
-    }
-    .check-row input { width: auto; }
-    .status-note {
-      margin-top: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary-2);
-    }
+
+    .list-row:last-child { border-bottom: 0; }
+    .muted { color: var(--muted); font-size: 11.5px; }
     .hidden { display: none; }
+
+    /* HIGHLIGHTED BOTTOM NAVIGATION */
+    .bottom-dock-wrap {
+      padding: 8px 11px 12px;
+      background: linear-gradient(to top, #e2e8f0 0%, rgba(243, 246, 244, 0.94) 100%);
+      border-top: 1px solid #cbd5e1;
+    }
+
     .bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       background: var(--surface);
-      border-top: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 22px;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
     }
-    .bottom-nav button {
+
+    .nav-btn {
+      position: relative;
       border: 0;
       background: transparent;
-      padding: 10px 4px;
+      border-radius: 16px;
+      padding: 8px 4px 7px;
       font-size: 11px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.16s ease;
     }
-    .bottom-nav button.active {
-      color: var(--primary-2);
-      background: #f0fdf4;
-      border-top: 2px solid var(--primary-2);
+
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
     }
-    .report-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 11.5px;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      margin-top: 8px;
-      max-height: 180px;
+
+    .nav-btn.active {
+      background: var(--green-dark);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(20, 83, 45, 0.28);
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      margin-top: 1px;
+    }
+
+    /* EXECUTIVE USER MODAL */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 15, 26, 0.68);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      z-index: 40;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-height: 88%;
       overflow-y: auto;
+      background: var(--surface);
+      border-radius: 28px 28px 0 0;
+      padding: 16px 16px 22px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .hero-roi {
+      background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      margin: 10px 0 12px;
+    }
+
+    .hero-roi .big-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: #86efac;
+      margin: 4px 0;
+    }
+
+    .hero-roi p {
+      margin: 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.4;
+    }
+
+    .close-btn {
+      border: 0;
+      background: #f1f5f9;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="phone-frame">
-    <div class="header">
-      <div class="header-top">
-        <div class="brand">NoWaste · Co-Pilot</div>
-        <span class="pill" id="tier-pill">Pro · CHF 49/mo</span>
+  <div class="phone">
+    <!-- HEADER WITH USER PROFILE TRIGGER -->
+    <div class="topbar">
+      <div class="brand-wrap">
+        <div class="brand">NoWaste</div>
+        <div class="sub">Romandie · Zero-Hardware Co-Pilot</div>
       </div>
-      <div class="sub-bar">
-        <span id="location-label">Vaud & Neuchâtel · Human-in-the-Loop</span>
-        <select id="segment-select" class="segment-select" onchange="changeSegment()">
-          <option value="bakery">Artisan Bakery (Beachhead)</option>
-          <option value="restaurant">Independent Restaurant</option>
-          <option value="butcher">Artisan Butcher Shop</option>
-        </select>
+
+      <button class="user-btn" onclick="openOwnerModal()" title="Open Executive ROI & Savings Report">
+        <div class="avatar">JL</div>
+        <div class="user-meta">
+          <strong>Julien · Patron</strong>
+          <span>+CHF 237/mo net</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="scroll-area">
+      <!-- 1. INSIGHTS & CHARTS -->
+      <div id="view-home">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Waste vs. Saved (CHF / Week)</h3>
+            <span class="chip green">-30% Waste</span>
+          </div>
+          <svg viewBox="0 0 320 118" width="100%" height="118">
+            <line x1="26" y1="94" x2="310" y2="94" stroke="#e2e8f0" stroke-width="1"/>
+            <line x1="26" y1="58" x2="310" y2="58" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="26" y1="22" x2="310" y2="22" stroke="#f1f5f9" stroke-width="1"/>
+
+            <rect x="40" y="42" width="13" height="52" rx="4" fill="#fca5a5"/>
+            <rect x="55" y="65" width="13" height="29" rx="4" fill="#16a34a"/>
+            <text x="54" y="109" font-size="10" fill="#64748b" text-anchor="middle">Mon</text>
+
+            <rect x="90" y="48" width="13" height="46" rx="4" fill="#fca5a5"/>
+            <rect x="105" y="68" width="13" height="26" rx="4" fill="#16a34a"/>
+            <text x="104" y="109" font-size="10" fill="#64748b" text-anchor="middle">Tue</text>
+
+            <rect x="140" y="35" width="13" height="59" rx="4" fill="#fca5a5"/>
+            <rect x="155" y="59" width="13" height="35" rx="4" fill="#16a34a"/>
+            <text x="154" y="109" font-size="10" fill="#64748b" text-anchor="middle">Wed</text>
+
+            <rect x="190" y="50" width="13" height="44" rx="4" fill="#fca5a5"/>
+            <rect x="205" y="70" width="13" height="24" rx="4" fill="#16a34a"/>
+            <text x="204" y="109" font-size="10" fill="#64748b" text-anchor="middle">Thu</text>
+
+            <rect x="240" y="24" width="13" height="70" rx="4" fill="#fca5a5"/>
+            <rect x="255" y="53" width="13" height="41" rx="4" fill="#16a34a"/>
+            <text x="254" y="109" font-size="10" fill="#64748b" text-anchor="middle">Wknd</text>
+          </svg>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val" style="color:var(--green);">CHF 286</div>
+              <div class="kpi-lbl">Saved / Mo</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">18h</div>
+              <div class="kpi-lbl">Admin Saved</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" style="color:var(--blue);">5.8x</div>
+              <div class="kpi-lbl">ROI vs CHF 49</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Tap Julien's Profile Above</h3>
+            <span class="chip blue">Owner ROI View</span>
+          </div>
+          <p class="muted" style="margin:0;">
+            Click <strong>Julien · Patron</strong> in the top-right corner to inspect executive savings, avoided inspection risk, and payback impact.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. EXPIRY GROUPS (TODAY / THIS WEEK / LATER) -->
+      <div id="view-expiry" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Goods Expiry & FIFO Groups</h3>
+            <span class="chip amber">Priority View</span>
+          </div>
+
+          <!-- RED: EXPIRES TODAY -->
+          <div class="expiry-group group-today">
+            <div class="group-header">
+              <span>Expires Today · Urgent</span>
+              <span class="chip red">Red Alert</span>
+            </div>
+            <div class="expiry-item">
+              <div>
+                <strong>Beurre AOP (#B-104) · 18 kg</strong>
+                <small>CHF 144 value · Use in morning batch first</small>
+              </div>
+              <span class="chip red">Today</span>
+            </div>
+            <div class="expiry-item">
+              <div>
+                <strong>Lake Perch Fillets (#P-12) · 6 kg</strong>
+                <small>CHF 158 value · Lunch special priority</small>
+              </div>
+              <span class="chip red">Today</span>
+            </div>
+          </div>
+
+          <!-- AMBER/ORANGE: EXPIRES THIS WEEK -->
+          <div class="expiry-group group-week">
+            <div class="group-header">
+              <span>Expires This Week · Plan Ahead</span>
+              <span class="chip amber">Amber / Orange</span>
+            </div>
+            <div class="expiry-item">
+              <div>
+                <strong>Crème Pâtissière (#C-22) · 9 L</strong>
+                <small>CHF 54 value · Due in 2 days (OCR logged)</small>
+              </div>
+              <span class="chip amber">2d left</span>
+            </div>
+            <div class="expiry-item">
+              <div>
+                <strong>Fresh Herbs & Cream (#H-05) · 4 kg</strong>
+                <small>CHF 48 value · Due in 4 days</small>
+              </div>
+              <span class="chip amber">4d left</span>
+            </div>
+          </div>
+
+          <!-- GREEN: SAFE / LATER -->
+          <div class="expiry-group group-safe">
+            <div class="group-header">
+              <span>Healthy Stock · Later</span>
+              <span class="chip green">Safe</span>
+            </div>
+            <div class="expiry-item">
+              <div>
+                <strong>Farine Tradition (#F-89) · 120 kg</strong>
+                <small>CHF 168 value · 45 days remaining</small>
+              </div>
+              <span class="chip green">45d left</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. AI FORECAST & HUMAN CONTROL -->
+      <div id="view-ai" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">AI Prep & Demand Forecast</h3>
+            <span class="chip green">Human-in-the-Loop</span>
+          </div>
+          <p class="muted" style="margin:0 0 8px;">15°C Sunny · Saturday Market · POS + OCR + MeteoSwiss</p>
+          <svg viewBox="0 0 320 90" width="100%" height="90">
+            <polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"
+              points="20,70 85,63 150,50 215,56 285,32"/>
+            <polyline fill="none" stroke="#16a34a" stroke-width="3"
+              points="20,66 85,56 150,42 215,47 285,24"/>
+            <circle cx="285" cy="24" r="5" fill="#16a34a"/>
+            <text x="20" y="85" font-size="10" fill="#64748b">06h</text>
+            <text x="150" y="85" font-size="10" fill="#64748b" text-anchor="middle">10h</text>
+            <text x="285" y="85" font-size="10" fill="#64748b" text-anchor="end">Peak</text>
+          </svg>
+          <div class="list-row">
+            <div><strong>Croissants au Beurre</strong><div class="muted">AI: 120 u · Owner approved: 115 u</div></div>
+            <span class="chip green">Approved</span>
+          </div>
+          <div class="list-row">
+            <div><strong>Pains au Chocolat</strong><div class="muted">AI: 95 u · Market uplift +12%</div></div>
+            <span class="chip blue">Editable</span>
+          </div>
+          <div class="list-row">
+            <div><strong>Tartelette Saison</strong><div class="muted">AI: 24 u · Unsold protection cap</div></div>
+            <span class="chip amber">Review</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. HYGIENE / AUTOCONTRÔLE CHECK / CASE -->
+      <div id="view-hygiene" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Autocontrôle (LDAl Art. 26)</h3>
+            <span class="chip green" id="hygiene-badge">3 / 4 Checked</span>
+          </div>
+
+          <div class="hygiene-case">
+            <div class="card-head" style="margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:800;">Morning Hygiene Case · Cold Room 3.4°C</span>
+              <span class="chip blue">Audit Ready</span>
+            </div>
+
+            <label class="check-case">
+              <div class="check-left">
+                <input type="checkbox" class="h-check" checked onchange="syncHygiene()" />
+                <span>Fridge #1 & #2 temp verified (0°C–4°C)</span>
+              </div>
+              <span class="chip green">OK</span>
+            </label>
+
+            <label class="check-case">
+              <div class="check-left">
+                <input type="checkbox" class="h-check" checked onchange="syncHygiene()" />
+                <span>FIFO labels applied to Red/Amber stock</span>
+              </div>
+              <span class="chip green">OK</span>
+            </label>
+
+            <label class="check-case">
+              <div class="check-left">
+                <input type="checkbox" class="h-check" checked onchange="syncHygiene()" />
+                <span>Prep tables & utensils sanitized</span>
+              </div>
+              <span class="chip green">OK</span>
+            </label>
+
+            <label class="check-case">
+              <div class="check-left">
+                <input type="checkbox" class="h-check" onchange="syncHygiene()" />
+                <span>Supplier batch & cleaning binder signed</span>
+              </div>
+              <span class="chip amber">Pending</span>
+            </label>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="alert-banner" id="top-alert">
-      <span id="alert-text">FIFO Alert: 2 batches expiring within 48h</span>
-      <button class="btn btn-warn" style="padding:4px 8px;font-size:11px;" onclick="switchTab('stock')">View</button>
+    <!-- HIGHLIGHTED BOTTOM NAVIGATION -->
+    <div class="bottom-dock-wrap">
+      <div class="bottom-nav">
+        <button id="b-home" class="nav-btn active" onclick="openTab('home')">
+          <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M9 21V9h6v12"/></svg>
+          <span>Insights</span>
+        </button>
+
+        <button id="b-expiry" class="nav-btn" onclick="openTab('expiry')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Expiry</span>
+        </button>
+
+        <button id="b-ai" class="nav-btn" onclick="openTab('ai')">
+          <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span>AI Prep</span>
+        </button>
+
+        <button id="b-hygiene" class="nav-btn" onclick="openTab('hygiene')">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Hygiene</span>
+        </button>
+      </div>
     </div>
 
-    <div class="body-scroll">
-      <!-- 1. STOCK & OCR -->
-      <section id="tab-stock">
-        <div class="card">
-          <div class="card-head">
-            <h3>Goods Intake & OCR Scanner</h3>
-            <span class="badge">Zero Hardware</span>
+    <!-- EXECUTIVE USER REPORT MODAL -->
+    <div id="owner-modal" class="modal-backdrop hidden" onclick="closeOwnerModal(event)">
+      <div class="modal-sheet" onclick="event.stopPropagation()">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title" style="font-size:15px;">Julien Rochat · Owner Executive Report</h3>
+            <span class="muted">Boulangerie & Traiteur · Vaud / Neuchâtel</span>
           </div>
-          <p class="desc">Register incoming deliveries or simulate scanning a supplier invoice/label via smartphone OCR.</p>
-          <div class="grid-2">
-            <div class="field">
-              <label class="field-lbl">Item / Ingredient</label>
-              <input type="text" id="inv-name" placeholder="e.g. AOP Butter" />
-            </div>
-            <div class="field">
-              <label class="field-lbl">Qty & Unit</label>
-              <input type="text" id="inv-qty" placeholder="e.g. 15 kg" />
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label class="field-lbl">Est. Value (CHF)</label>
-              <input type="number" id="inv-cost" value="85" min="1" />
-            </div>
-            <div class="field">
-              <label class="field-lbl">Shelf Life (Days)</label>
-              <input type="number" id="inv-days" value="2" min="1" />
-            </div>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="addInventoryItem(false)">Save Item</button>
-            <button class="btn btn-outline" onclick="simulateOcrScan()">Simulate OCR Scan</button>
-          </div>
-          <div class="status-note" id="stock-status"></div>
+          <button class="close-btn" onclick="closeOwnerModal()">Close</button>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h3>Active Stock & FIFO Expiry</h3>
-            <span class="badge warn" id="fifo-count">2 Expiring Soon</span>
+        <div class="hero-roi">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;opacity:0.85;">
+            Net Value Generated This Month
           </div>
-          <div id="stock-list"></div>
-        </div>
-      </section>
-
-      <!-- 2. AI DECISION MAKING -->
-      <section id="tab-ai" class="hidden">
-        <div class="card">
-          <div class="card-head">
-            <h3>AI Decision Support (Advisory Only)</h3>
-            <span class="badge">Human-in-the-Loop</span>
-          </div>
-          <p class="desc" id="ai-context">Context: Mild weather (14°C, light breeze), Saturday local market, 90-day POS baseline.</p>
-          <div class="grid-3">
-            <div class="kpi">
-              <div class="lbl">AI Suggestion</div>
-              <div class="val" id="ai-suggested">120 u</div>
-            </div>
-            <div class="kpi">
-              <div class="lbl">Owner Approved</div>
-              <div class="val" id="ai-approved">120 u</div>
-            </div>
-            <div class="kpi">
-              <div class="lbl">Est. Waste Cut</div>
-              <div class="val" id="ai-impact">-18%</div>
-            </div>
-          </div>
-
-          <div class="field" style="margin-top:10px;">
-            <label class="field-lbl" id="ai-product-label">Daily Batch / Prep Target (Editable by Owner)</label>
-            <input type="number" id="ai-edit-input" value="120" min="0" />
-          </div>
-          <div class="field">
-            <label class="field-lbl">Adjustment Reason (Optional Audit Note)</label>
-            <select id="ai-reason">
-              <option value="Matches forecast">Matches AI + weather/event forecast</option>
-              <option value="Local event / holiday">Local event or holiday demand shift</option>
-              <option value="Conservative buffer">Conservative buffer to avoid stockout</option>
-              <option value="Reduce unsold risk">Trimming volume to cut unsold risk</option>
-            </select>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="approveAiDecision()">Approve Decision</button>
-            <button class="btn btn-outline" onclick="resetAiSuggestion()">Reset to AI</button>
-          </div>
-          <div class="status-note" id="ai-status"></div>
+          <div class="big-num">+CHF 237 / mo net</div>
+          <p>
+            <strong>CHF 286</strong> estimated food waste avoided vs. <strong>CHF 49</strong> Pro subscription (<strong>5.8x</strong> direct ROI), plus <strong>18 hours</strong> saved from manual admin.
+          </p>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <h3>Decision Log</h3>
-            <span class="badge">Audit Trail</span>
+        <div class="kpi-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="kpi-box">
+            <div class="kpi-val" style="color:var(--green);">CHF 3,432</div>
+            <div class="kpi-lbl">Annualized Net Gain</div>
           </div>
-          <div id="decision-log">
-            <div class="item-row">
-              <span>Initial AI baseline generated (MeteoSwiss + POS)</span>
-              <strong>Ready</strong>
-            </div>
+          <div class="kpi-box">
+            <div class="kpi-val" style="color:var(--blue);">~5.8 mos</div>
+            <div class="kpi-lbl">Modeled Payback</div>
           </div>
         </div>
-      </section>
 
-      <!-- 3. HYGIENE / AUTOCONTRÔLE -->
-      <section id="tab-hygiene" class="hidden">
-        <div class="card">
+        <div class="card" style="margin-top:10px;margin-bottom:0;">
           <div class="card-head">
-            <h3>Digital Autocontrôle (LDAl Art. 26)</h3>
-            <span class="badge">Compliance</span>
+            <h3 class="card-title">Management Highlights</h3>
+            <span class="chip green">Zero Hardware</span>
           </div>
-          <p class="desc">Timestamped cold-chain & shift checklist replacing manual paper binders.</p>
-          <div class="grid-2">
-            <div class="field">
-              <label class="field-lbl">Fridge / Cold Room (°C)</label>
-              <input type="number" step="0.1" id="temp-input" value="3.4" />
-            </div>
-            <div class="field">
-              <label class="field-lbl">Shift</label>
-              <select id="shift-select">
-                <option value="Morning Shift">Morning Shift</option>
-                <option value="Midday / Prep">Midday / Prep</option>
-                <option value="Closing Shift">Closing Shift</option>
-              </select>
-            </div>
+          <div class="list-row">
+            <span><strong>Waste & Margin Impact</strong><div class="muted">Protects 3%–9% net margin against +11.4% food inflation</div></div>
+            <span class="chip green">-30%</span>
           </div>
-          <button class="btn btn-primary" onclick="checkTemperature()">Log Temperature</button>
-          <div class="status-note" id="temp-status">Status: 3.4°C within safe perishable range (0°C–4°C).</div>
+          <div class="list-row">
+            <span><strong>LDAl Art. 26 Audit Readiness</strong><div class="muted">Digital cold-chain & shift log avoids inspection friction</div></div>
+            <span class="chip blue">Synced</span>
+          </div>
+          <div class="list-row">
+            <span><strong>Human-in-the-Loop Control</strong><div class="muted">100% of batch & order quantities stay owner-approved</div></div>
+            <span class="chip green">100%</span>
+          </div>
         </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h3>Shift Hygiene Checklist</h3>
-            <span class="badge" id="checklist-progress">2 / 4 Done</span>
-          </div>
-          <div class="check-row"><input type="checkbox" class="hyg-chk" checked onchange="updateChecklist()" /> <span>FIFO batch labels verified on chilled stock</span></div>
-          <div class="check-row"><input type="checkbox" class="hyg-chk" checked onchange="updateChecklist()" /> <span>Workbenches & utensils sanitized</span></div>
-          <div class="check-row"><input type="checkbox" class="hyg-chk" onchange="updateChecklist()" /> <span>Supplier delivery batch IDs archived</span></div>
-          <div class="check-row"><input type="checkbox" class="hyg-chk" onchange="updateChecklist()" /> <span>End-of-shift waste & unsold entry logged</span></div>
-        </div>
-      </section>
-
-      <!-- 4. REPORTS & ROI -->
-      <section id="tab-reports" class="hidden">
-        <div class="card">
-          <div class="card-head">
-            <h3>Waste & Financial ROI Summary</h3>
-            <span class="badge">CHF View</span>
-          </div>
-          <p class="desc">Modeled monthly impact compared against modular subscription tiers (CHF 29 / 49 / 79).</p>
-          <div class="grid-2">
-            <div class="kpi">
-              <div class="lbl">Est. Monthly Savings</div>
-              <div class="val" id="rep-savings">CHF 273</div>
-            </div>
-            <div class="kpi">
-              <div class="lbl">Est. Net Gain (After Plan)</div>
-              <div class="val" id="rep-net">CHF 224</div>
-            </div>
-          </div>
-          <div class="grid-2" style="margin-top:8px;">
-            <div class="kpi">
-              <div class="lbl">Admin Time Saved</div>
-              <div class="val" id="rep-hours">18h / mo</div>
-            </div>
-            <div class="kpi">
-              <div class="lbl">Plan Reference</div>
-              <div class="val" id="rep-plan">Pro · CHF 49</div>
-            </div>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="generateReportSummary()">Generate Report</button>
-            <button class="btn btn-outline" onclick="downloadCsvReport()">Export CSV</button>
-          </div>
-          <div class="report-box" id="report-output">Click "Generate Report" to view a structured summary of stock, AI decisions, hygiene status, and CHF ROI.</div>
-        </div>
-      </section>
-    </div>
-
-    <div class="bottom-nav">
-      <button id="nav-stock" class="active" onclick="switchTab('stock')">Stock/OCR</button>
-      <button id="nav-ai" onclick="switchTab('ai')">AI/Plan</button>
-      <button id="nav-hygiene" onclick="switchTab('hygiene')">Hygiene</button>
-      <button id="nav-reports" onclick="switchTab('reports')">Reports</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const presets = {
-      bakery: {
-        tier: "Essential · CHF 29/mo",
-        context: "Context: Sunny 15°C morning, Saturday market, Vaud/Neuchâtel bakery baseline.",
-        suggested: 120,
-        productLabel: "Daily Croissant & Viennoiserie Batch (Units)",
-        impact: "-18% unsold",
-        savings: 273,
-        net: 244,
-        hours: "16h / mo",
-        plan: "Essential · CHF 29",
-        items: [
-          { name: "AOP Butter (#B-104)", qty: "18 kg", cost: 144, daysLeft: 1 },
-          { name: "Pastry Cream Batch (#C-22)", qty: "9 L", cost: 54, daysLeft: 2 },
-          { name: "T55 Organic Flour (#F-89)", qty: "120 kg", cost: 168, daysLeft: 45 }
-        ]
-      },
-      restaurant: {
-        tier: "Pro · CHF 49/mo",
-        context: "Context: Rainy evening 11°C, Friday service, independent Romandie restaurant.",
-        suggested: 65,
-        productLabel: "Daily Fresh Fish & Side Prep Portions",
-        impact: "-30% waste",
-        savings: 286,
-        net: 237,
-        hours: "18h / mo",
-        plan: "Pro · CHF 49",
-        items: [
-          { name: "Lake Perch Fillets (#P-12)", qty: "8 kg", cost: 210, daysLeft: 1 },
-          { name: "Fresh Herbs & Greens (#H-05)", qty: "4 kg", cost: 48, daysLeft: 2 },
-          { name: "Olive Oil & Dry Goods (#D-31)", qty: "25 L", cost: 195, daysLeft: 90 }
-        ]
-      },
-      butcher: {
-        tier: "Pro · CHF 49/mo",
-        context: "Context: Cool 12°C weekend grill demand, Swiss artisan butcher shop.",
-        suggested: 42,
-        productLabel: "Daily Marinated Cut & Sausage Batch (kg)",
-        impact: "-26% trim loss",
-        savings: 286,
-        net: 237,
-        hours: "17h / mo",
-        plan: "Pro · CHF 49",
-        items: [
-          { name: "Swiss Beef Cuts (#M-401)", qty: "22 kg", cost: 490, daysLeft: 2 },
-          { name: "House Sausages (#S-109)", qty: "14 kg", cost: 182, daysLeft: 3 },
-          { name: "Vacuum Spice Stock (#SP-07)", qty: "10 kg", cost: 110, daysLeft: 120 }
-        ]
-      }
-    };
-
-    let currentSegment = "bakery";
-    let stockItems = [...presets.bakery.items];
-    let logs = ["Initial AI baseline generated (MeteoSwiss + POS)"];
-
-    function switchTab(tab) {
-      ["stock", "ai", "hygiene", "reports"].forEach(id => {
-        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
-        document.getElementById("nav-" + id).classList.toggle("active", id === tab);
+    function openTab(tabName) {
+      ["home", "expiry", "ai", "hygiene"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
+        document.getElementById("b-" + t).classList.toggle("active", t === tabName);
       });
     }
 
-    function changeSegment() {
-      currentSegment = document.getElementById("segment-select").value;
-      const p = presets[currentSegment];
-      stockItems = [...p.items];
-      document.getElementById("tier-pill").textContent = p.tier;
-      document.getElementById("ai-context").textContent = p.context;
-      document.getElementById("ai-suggested").textContent = p.suggested + " u";
-      document.getElementById("ai-approved").textContent = p.suggested + " u";
-      document.getElementById("ai-edit-input").value = p.suggested;
-      document.getElementById("ai-product-label").textContent = p.productLabel;
-      document.getElementById("ai-impact").textContent = p.impact;
-      document.getElementById("rep-savings").textContent = "CHF " + p.savings;
-      document.getElementById("rep-net").textContent = "CHF " + p.net;
-      document.getElementById("rep-hours").textContent = p.hours;
-      document.getElementById("rep-plan").textContent = p.plan;
-      renderStock();
+    function syncHygiene() {
+      const boxes = [...document.querySelectorAll(".h-check")];
+      const checked = boxes.filter(b => b.checked).length;
+      document.getElementById("hygiene-badge").textContent = checked + " / " + boxes.length + " Checked";
     }
 
-    function renderStock() {
-      const container = document.getElementById("stock-list");
-      container.innerHTML = "";
-      let urgentCount = 0;
-
-      stockItems.sort((a, b) => a.daysLeft - b.daysLeft).forEach((item, idx) => {
-        if (item.daysLeft <= 2) urgentCount++;
-        const badgeClass = item.daysLeft <= 1 ? "alert" : (item.daysLeft <= 3 ? "warn" : "badge");
-        const dayText = item.daysLeft === 1 ? "Expires tomorrow" : "FIFO: " + item.daysLeft + "d left";
-
-        const row = document.createElement("div");
-        row.className = "item-row";
-        row.innerHTML = `
-          <div>
-            <strong>${item.name}</strong><br/>
-            <span style="color:#64748b;font-size:11.5px;">${item.qty} · CHF ${item.cost}</span>
-          </div>
-          <div style="text-align:right;">
-            <span class="badge ${badgeClass}">${dayText}</span><br/>
-            <button class="btn btn-outline" style="padding:3px 7px;font-size:11px;margin-top:4px;" onclick="consumeItem(${idx})">Use / FIFO</button>
-          </div>
-        `;
-        container.appendChild(row);
-      });
-
-      document.getElementById("fifo-count").textContent = urgentCount + " Urgent FIFO";
-      document.getElementById("alert-text").textContent = "FIFO Alert: " + urgentCount + " batch(es) need priority use";
+    function openOwnerModal() {
+      document.getElementById("owner-modal").classList.remove("hidden");
     }
 
-    function addInventoryItem(fromOcr) {
-      const name = document.getElementById("inv-name").value.trim() || "Artisan Ingredient";
-      const qty = document.getElementById("inv-qty").value.trim() || "10 kg";
-      const cost = Number(document.getElementById("inv-cost").value) || 60;
-      const daysLeft = Number(document.getElementById("inv-days").value) || 3;
-
-      stockItems.push({ name, qty, cost, daysLeft });
-      document.getElementById("inv-name").value = "";
-      document.getElementById("inv-qty").value = "";
-      document.getElementById("stock-status").textContent = (fromOcr ? "OCR invoice parsed: " : "Added: ") + name + " (" + qty + ").";
-      renderStock();
-    }
-
-    function simulateOcrScan() {
-      document.getElementById("inv-name").value = "Crème Entière Romandie (#OCR-77)";
-      document.getElementById("inv-qty").value = "12 L";
-      document.getElementById("inv-cost").value = 72;
-      document.getElementById("inv-days").value = 2;
-      addInventoryItem(true);
-    }
-
-    function consumeItem(index) {
-      const removed = stockItems.splice(index, 1)[0];
-      document.getElementById("stock-status").textContent = "Logged FIFO usage: " + removed.name + ".";
-      renderStock();
-    }
-
-    function approveAiDecision() {
-      const edited = Number(document.getElementById("ai-edit-input").value) || 0;
-      const reason = document.getElementById("ai-reason").value;
-      document.getElementById("ai-approved").textContent = edited + " u";
-      document.getElementById("ai-status").textContent = "Approved by owner: " + edited + " u (" + reason + ").";
-      logs.unshift("Approved " + edited + " u — " + reason);
-      renderLogs();
-    }
-
-    function resetAiSuggestion() {
-      const base = presets[currentSegment].suggested;
-      document.getElementById("ai-edit-input").value = base;
-      document.getElementById("ai-approved").textContent = base + " u";
-      document.getElementById("ai-status").textContent = "Reset to AI baseline (" + base + " u).";
-    }
-
-    function renderLogs() {
-      const el = document.getElementById("decision-log");
-      el.innerHTML = logs.slice(0, 4).map(l => `<div class="item-row"><span>${l}</span><strong>Logged</strong></div>`).join("");
-    }
-
-    function checkTemperature() {
-      const temp = parseFloat(document.getElementById("temp-input").value);
-      const shift = document.getElementById("shift-select").value;
-      const statusEl = document.getElementById("temp-status");
-      if (isNaN(temp)) return;
-      if (temp >= 0 && temp <= 4.5) {
-        statusEl.style.color = "#15803d";
-        statusEl.textContent = "Recorded (" + shift + "): " + temp.toFixed(1) + "°C — Compliant (LDAl Art. 26).";
-      } else {
-        statusEl.style.color = "#991b1b";
-        statusEl.textContent = "Warning (" + shift + "): " + temp.toFixed(1) + "°C outside 0°C–4.5°C — Check cooling unit.";
+    function closeOwnerModal(event) {
+      if (!event || event.target.id === "owner-modal") {
+        document.getElementById("owner-modal").classList.add("hidden");
       }
     }
-
-    function updateChecklist() {
-      const checks = [...document.querySelectorAll(".hyg-chk")];
-      const done = checks.filter(c => c.checked).length;
-      document.getElementById("checklist-progress").textContent = done + " / " + checks.length + " Done";
-    }
-
-    function generateReportSummary() {
-      const p = presets[currentSegment];
-      const checks = [...document.querySelectorAll(".hyg-chk")];
-      const done = checks.filter(c => c.checked).length;
-      const approved = document.getElementById("ai-approved").textContent;
-      const temp = document.getElementById("temp-input").value;
-
-      const text = [
-        "NOWASTE AUDIT & ROI REPORT (" + currentSegment.toUpperCase() + ")",
-        "----------------------------------------",
-        "Active Stock Batches: " + stockItems.length,
-        "Approved Daily Target (Human-in-the-Loop): " + approved,
-        "Latest Cold-Chain Reading: " + temp + "°C",
-        "Hygiene Checklist Completion: " + done + "/" + checks.length,
-        "Est. Monthly Savings: CHF " + p.savings + " | Net Gain: CHF " + p.net,
-        "Est. Admin Time Saved: " + p.hours + " (" + p.plan + ")"
-      ].join("\n");
-
-      document.getElementById("report-output").textContent = text;
-    }
-
-    function downloadCsvReport() {
-      const p = presets[currentSegment];
-      const rows = [
-        ["Segment", "Plan", "Est_Monthly_Savings_CHF", "Est_Net_Gain_CHF", "Admin_Time_Saved", "Active_Stock_Batches"],
-        [currentSegment, p.plan, p.savings, p.net, p.hours, stockItems.length]
-      ];
-      const csv = rows.map(r => r.join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "nowaste-report-" + currentSegment + ".csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    renderStock();
   </script>
 </body>
 </html>

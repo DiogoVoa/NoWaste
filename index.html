@@ -26,13 +26,15 @@
       --line: #e2e8f0;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
       min-height: 100vh;
       background: radial-gradient(circle at top, #1e293b 0%, var(--bg-outer) 72%);
       display: flex;
@@ -66,6 +68,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-wrap {
+      min-width: 0;
     }
 
     .brand-wrap .brand {
@@ -91,6 +98,7 @@
       padding: 6px 10px 6px 7px;
       border-radius: 999px;
       cursor: pointer;
+      flex-shrink: 0;
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
@@ -110,6 +118,7 @@
       justify-content: center;
       font-size: 12px;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
     .user-meta {
@@ -131,6 +140,7 @@
     .scroll-area {
       flex: 1;
       overflow-y: auto;
+      overflow-x: hidden;
       padding: 13px 13px 18px;
     }
 
@@ -141,20 +151,28 @@
       padding: 14px;
       margin-bottom: 12px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      width: 100%;
     }
 
     .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       margin-bottom: 8px;
+    }
+
+    .card-head > div {
+      min-width: 0;
+      flex: 1;
     }
 
     .card-title {
       margin: 0;
       font-size: 13.5px;
       font-weight: 800;
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
 
     .chip {
@@ -163,6 +181,7 @@
       padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .chip.green { background: var(--green-soft); color: var(--green-dark); }
@@ -175,6 +194,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 8px;
+      width: 100%;
     }
 
     .kpi-box {
@@ -183,6 +203,7 @@
       border-radius: 12px;
       padding: 9px 8px;
       text-align: center;
+      min-width: 0;
     }
 
     .kpi-val { font-size: 15px; font-weight: 800; }
@@ -217,6 +238,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       margin-bottom: 6px;
       font-size: 12px;
       font-weight: 800;
@@ -227,15 +249,21 @@
     .group-safe .group-header { color: var(--green-dark); }
 
     .expiry-item {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border-radius: 10px;
       padding: 8px 10px;
       margin-top: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 12px;
       border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .expiry-item > div {
+      min-width: 0;
+      flex: 1;
     }
 
     .expiry-item small {
@@ -275,6 +303,8 @@
       gap: 9px;
       font-size: 12.5px;
       font-weight: 600;
+      min-width: 0;
+      flex: 1;
     }
 
     .check-left input[type="checkbox"] {
@@ -282,26 +312,35 @@
       height: 17px;
       accent-color: var(--green);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .list-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      gap: 8px;
+      padding: 9px 0;
       border-bottom: 1px solid #f1f5f9;
       font-size: 12.5px;
     }
 
+    .list-row > span,
+    .list-row > div {
+      min-width: 0;
+      flex: 1;
+    }
+
     .list-row:last-child { border-bottom: 0; }
     .muted { color: var(--muted); font-size: 11.5px; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
 
     /* HIGHLIGHTED BOTTOM NAVIGATION */
     .bottom-dock-wrap {
       padding: 8px 11px 12px;
       background: linear-gradient(to top, #e2e8f0 0%, rgba(243, 246, 244, 0.94) 100%);
       border-top: 1px solid #cbd5e1;
+      flex-shrink: 0;
     }
 
     .bottom-nav {
@@ -359,27 +398,35 @@
     /* EXECUTIVE USER MODAL */
     .modal-backdrop {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       background: rgba(9, 15, 26, 0.68);
       backdrop-filter: blur(3px);
       display: flex;
       align-items: flex-end;
+      justify-content: stretch;
       z-index: 40;
     }
 
     .modal-sheet {
       width: 100%;
+      max-width: 100%;
       max-height: 88%;
       overflow-y: auto;
+      overflow-x: hidden;
       background: var(--surface);
       border-radius: 28px 28px 0 0;
-      padding: 16px 16px 22px;
+      padding: 16px 15px 22px;
       box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35);
       animation: slideUp 0.2s ease-out;
     }
 
     @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0.7; }
+      from { transform: translateY(24px); opacity: 0.75; }
       to { transform: translateY(0); opacity: 1; }
     }
 
@@ -389,20 +436,22 @@
       border-radius: 18px;
       padding: 14px;
       margin: 10px 0 12px;
+      width: 100%;
     }
 
     .hero-roi .big-num {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       color: #86efac;
       margin: 4px 0;
+      line-height: 1.15;
     }
 
     .hero-roi p {
       margin: 0;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.42;
     }
 
     .close-btn {
@@ -414,6 +463,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -426,7 +476,7 @@
         <div class="sub">Romandie · Zero-Hardware Co-Pilot</div>
       </div>
 
-      <button class="user-btn" onclick="openOwnerModal()" title="Open Executive ROI & Savings Report">
+      <button class="user-btn" type="button" onclick="openOwnerModal()" title="Open Executive ROI & Savings Report">
         <div class="avatar">JL</div>
         <div class="user-meta">
           <strong>Julien · Patron</strong>
@@ -441,34 +491,57 @@
       <div id="view-home">
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">Waste vs. Saved (CHF / Week)</h3>
+            <div><h3 class="card-title">Daily Food Waste: Before vs. With NoWaste</h3></div>
             <span class="chip green">-30% Waste</span>
           </div>
-          <svg viewBox="0 0 320 118" width="100%" height="118">
-            <line x1="26" y1="94" x2="310" y2="94" stroke="#e2e8f0" stroke-width="1"/>
-            <line x1="26" y1="58" x2="310" y2="58" stroke="#f1f5f9" stroke-width="1"/>
-            <line x1="26" y1="22" x2="310" y2="22" stroke="#f1f5f9" stroke-width="1"/>
 
-            <rect x="40" y="42" width="13" height="52" rx="4" fill="#fca5a5"/>
-            <rect x="55" y="65" width="13" height="29" rx="4" fill="#16a34a"/>
-            <text x="54" y="109" font-size="10" fill="#64748b" text-anchor="middle">Mon</text>
+          <div style="display:flex;gap:14px;align-items:center;font-size:11px;font-weight:700;margin-bottom:6px;color:#334155;">
+            <span style="display:inline-flex;align-items:center;gap:5px;">
+              <span style="width:10px;height:10px;border-radius:3px;background:#f87171;display:inline-block;"></span>
+              Before (Waste in CHF)
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:5px;">
+              <span style="width:10px;height:10px;border-radius:3px;background:#16a34a;display:inline-block;"></span>
+              With NoWaste (Waste in CHF)
+            </span>
+          </div>
 
-            <rect x="90" y="48" width="13" height="46" rx="4" fill="#fca5a5"/>
-            <rect x="105" y="68" width="13" height="26" rx="4" fill="#16a34a"/>
-            <text x="104" y="109" font-size="10" fill="#64748b" text-anchor="middle">Tue</text>
+          <svg viewBox="0 0 320 124" width="100%" height="124">
+            <line x1="38" y1="96" x2="310" y2="96" stroke="#e2e8f0" stroke-width="1"/>
+            <text x="33" y="99" font-size="9.5" fill="#64748b" text-anchor="end">CHF 0</text>
 
-            <rect x="140" y="35" width="13" height="59" rx="4" fill="#fca5a5"/>
-            <rect x="155" y="59" width="13" height="35" rx="4" fill="#16a34a"/>
-            <text x="154" y="109" font-size="10" fill="#64748b" text-anchor="middle">Wed</text>
+            <line x1="38" y1="60" x2="310" y2="60" stroke="#f1f5f9" stroke-width="1"/>
+            <text x="33" y="63" font-size="9.5" fill="#64748b" text-anchor="end">CHF 40</text>
 
-            <rect x="190" y="50" width="13" height="44" rx="4" fill="#fca5a5"/>
-            <rect x="205" y="70" width="13" height="24" rx="4" fill="#16a34a"/>
-            <text x="204" y="109" font-size="10" fill="#64748b" text-anchor="middle">Thu</text>
+            <line x1="38" y1="24" x2="310" y2="24" stroke="#f1f5f9" stroke-width="1"/>
+            <text x="33" y="27" font-size="9.5" fill="#64748b" text-anchor="end">CHF 80</text>
 
-            <rect x="240" y="24" width="13" height="70" rx="4" fill="#fca5a5"/>
-            <rect x="255" y="53" width="13" height="41" rx="4" fill="#16a34a"/>
-            <text x="254" y="109" font-size="10" fill="#64748b" text-anchor="middle">Wknd</text>
+            <!-- Mon -->
+            <rect x="52" y="44" width="13" height="52" rx="4" fill="#f87171"/>
+            <rect x="67" y="60" width="13" height="36" rx="4" fill="#16a34a"/>
+            <text x="66" y="112" font-size="10" fill="#64748b" text-anchor="middle">Mon</text>
+
+            <!-- Tue -->
+            <rect x="102" y="50" width="13" height="46" rx="4" fill="#f87171"/>
+            <rect x="117" y="64" width="13" height="32" rx="4" fill="#16a34a"/>
+            <text x="116" y="112" font-size="10" fill="#64748b" text-anchor="middle">Tue</text>
+
+            <!-- Wed -->
+            <rect x="152" y="38" width="13" height="58" rx="4" fill="#f87171"/>
+            <rect x="167" y="55" width="13" height="41" rx="4" fill="#16a34a"/>
+            <text x="166" y="112" font-size="10" fill="#64748b" text-anchor="middle">Wed</text>
+
+            <!-- Thu -->
+            <rect x="202" y="52" width="13" height="44" rx="4" fill="#f87171"/>
+            <rect x="217" y="65" width="13" height="31" rx="4" fill="#16a34a"/>
+            <text x="216" y="112" font-size="10" fill="#64748b" text-anchor="middle">Thu</text>
+
+            <!-- Wknd -->
+            <rect x="252" y="26" width="13" height="70" rx="4" fill="#f87171"/>
+            <rect x="267" y="47" width="13" height="49" rx="4" fill="#16a34a"/>
+            <text x="266" y="112" font-size="10" fill="#64748b" text-anchor="middle">Wknd</text>
           </svg>
+
           <div class="kpi-grid">
             <div class="kpi-box">
               <div class="kpi-val" style="color:var(--green);">CHF 286</div>
@@ -487,7 +560,7 @@
 
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">Tap Julien's Profile Above</h3>
+            <div><h3 class="card-title">Tap Julien's Profile Above</h3></div>
             <span class="chip blue">Owner ROI View</span>
           </div>
           <p class="muted" style="margin:0;">
@@ -500,11 +573,10 @@
       <div id="view-expiry" class="hidden">
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">Goods Expiry & FIFO Groups</h3>
+            <div><h3 class="card-title">Goods Expiry & FIFO Groups</h3></div>
             <span class="chip amber">Priority View</span>
           </div>
 
-          <!-- RED: EXPIRES TODAY -->
           <div class="expiry-group group-today">
             <div class="group-header">
               <span>Expires Today · Urgent</span>
@@ -526,7 +598,6 @@
             </div>
           </div>
 
-          <!-- AMBER/ORANGE: EXPIRES THIS WEEK -->
           <div class="expiry-group group-week">
             <div class="group-header">
               <span>Expires This Week · Plan Ahead</span>
@@ -548,7 +619,6 @@
             </div>
           </div>
 
-          <!-- GREEN: SAFE / LATER -->
           <div class="expiry-group group-safe">
             <div class="group-header">
               <span>Healthy Stock · Later</span>
@@ -569,7 +639,7 @@
       <div id="view-ai" class="hidden">
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">AI Prep & Demand Forecast</h3>
+            <div><h3 class="card-title">AI Prep & Demand Forecast</h3></div>
             <span class="chip green">Human-in-the-Loop</span>
           </div>
           <p class="muted" style="margin:0 0 8px;">15°C Sunny · Saturday Market · POS + OCR + MeteoSwiss</p>
@@ -602,13 +672,13 @@
       <div id="view-hygiene" class="hidden">
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">Autocontrôle (LDAl Art. 26)</h3>
+            <div><h3 class="card-title">Autocontrôle (LDAl Art. 26)</h3></div>
             <span class="chip green" id="hygiene-badge">3 / 4 Checked</span>
           </div>
 
           <div class="hygiene-case">
             <div class="card-head" style="margin-bottom:6px;">
-              <span style="font-size:12px;font-weight:800;">Morning Hygiene Case · Cold Room 3.4°C</span>
+              <div><span style="font-size:12px;font-weight:800;">Morning Hygiene Case · Cold Room 3.4°C</span></div>
               <span class="chip blue">Audit Ready</span>
             </div>
 
@@ -651,22 +721,22 @@
     <!-- HIGHLIGHTED BOTTOM NAVIGATION -->
     <div class="bottom-dock-wrap">
       <div class="bottom-nav">
-        <button id="b-home" class="nav-btn active" onclick="openTab('home')">
+        <button id="b-home" class="nav-btn active" type="button" onclick="openTab('home')">
           <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M9 21V9h6v12"/></svg>
           <span>Insights</span>
         </button>
 
-        <button id="b-expiry" class="nav-btn" onclick="openTab('expiry')">
+        <button id="b-expiry" class="nav-btn" type="button" onclick="openTab('expiry')">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <span>Expiry</span>
         </button>
 
-        <button id="b-ai" class="nav-btn" onclick="openTab('ai')">
+        <button id="b-ai" class="nav-btn" type="button" onclick="openTab('ai')">
           <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           <span>AI Prep</span>
         </button>
 
-        <button id="b-hygiene" class="nav-btn" onclick="openTab('hygiene')">
+        <button id="b-hygiene" class="nav-btn" type="button" onclick="openTab('hygiene')">
           <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>Hygiene</span>
         </button>
@@ -681,7 +751,7 @@
             <h3 class="card-title" style="font-size:15px;">Julien Rochat · Owner Executive Report</h3>
             <span class="muted">Boulangerie & Traiteur · Vaud / Neuchâtel</span>
           </div>
-          <button class="close-btn" onclick="closeOwnerModal()">Close</button>
+          <button class="close-btn" type="button" onclick="closeOwnerModal()">Close</button>
         </div>
 
         <div class="hero-roi">
@@ -694,7 +764,7 @@
           </p>
         </div>
 
-        <div class="kpi-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
           <div class="kpi-box">
             <div class="kpi-val" style="color:var(--green);">CHF 3,432</div>
             <div class="kpi-lbl">Annualized Net Gain</div>
@@ -707,19 +777,19 @@
 
         <div class="card" style="margin-top:10px;margin-bottom:0;">
           <div class="card-head">
-            <h3 class="card-title">Management Highlights</h3>
+            <div><h3 class="card-title">Management Highlights</h3></div>
             <span class="chip green">Zero Hardware</span>
           </div>
           <div class="list-row">
-            <span><strong>Waste & Margin Impact</strong><div class="muted">Protects 3%–9% net margin against +11.4% food inflation</div></div>
+            <div><strong>Waste & Margin Impact</strong><div class="muted">Protects 3%–9% net margin against +11.4% food inflation</div></div>
             <span class="chip green">-30%</span>
           </div>
           <div class="list-row">
-            <span><strong>LDAl Art. 26 Audit Readiness</strong><div class="muted">Digital cold-chain & shift log avoids inspection friction</div></div>
+            <div><strong>LDAl Art. 26 Audit Readiness</strong><div class="muted">Digital cold-chain & shift log avoids inspection friction</div></div>
             <span class="chip blue">Synced</span>
           </div>
           <div class="list-row">
-            <span><strong>Human-in-the-Loop Control</strong><div class="muted">100% of batch & order quantities stay owner-approved</div></div>
+            <div><strong>Human-in-the-Loop Control</strong><div class="muted">100% of batch & order quantities stay owner-approved</div></div>
             <span class="chip green">100%</span>
           </div>
         </div>

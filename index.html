@@ -6,24 +6,28 @@
   <title>NoWaste — Romandie Food SME Co-Pilot Prototype</title>
   <style>
     :root {
-      --bg-outer: #090f1a;
-      --bg-app: #f3f6f4;
+      /* Warm Organic Palette */
+      --bg-outer: #1a211c;
+      --bg-app: #f7f4ee;        /* Warm cream/parchment background */
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --green-dark: #14532d;
-      --green: #16a34a;
-      --green-bright: #22c55e;
-      --green-soft: #dcfce7;
-      --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --amber-border: #fcd34d;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
-      --red-border: #fca5a5;
+      --surface-tint: #f1ede4;  /* Soft sand pill/card tint */
+      --ink: #1b241e;           /* Deep charcoal-forest ink */
+      --muted: #667068;
+      --green-dark: #1f4b38;    /* Signature deep forest green */
+      --green-mid: #4d7c63;     /* Sage-forest accent */
+      --green-bright: #86efac;
+      --green-soft: #e4efe8;
+      --coral: #f07d7d;         /* Coral/salmon waste accent */
+      --coral-soft: #fde8e8;
+      --amber: #c7771a;
+      --amber-soft: #fef3dc;
+      --amber-border: #f3d19e;
+      --red: #c93b3b;
+      --red-soft: #fde8e8;
+      --red-border: #f5b7b7;
       --blue: #2563eb;
-      --blue-soft: #dbeafe;
-      --line: #e2e8f0;
+      --blue-soft: #e0edff;
+      --line: #e5dfd3;
     }
 
     *, *::before, *::after {
@@ -36,7 +40,7 @@
       padding: 0;
       width: 100%;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg-outer) 72%);
+      background: radial-gradient(circle at top, #27332b 0%, var(--bg-outer) 74%);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -48,12 +52,12 @@
       position: relative;
       width: 100%;
       max-width: 412px;
-      height: 830px;
+      height: 845px;
       max-height: 94vh;
       background: var(--bg-app);
       border-radius: 38px;
-      border: 9px solid #1e293b;
-      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6);
+      border: 9px solid #242e27;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -61,7 +65,7 @@
 
     /* TOP BAR + USER BUTTON */
     .topbar {
-      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      background: var(--green-dark);
       color: #fff;
       padding: 15px 16px 14px;
       display: flex;
@@ -73,14 +77,14 @@
 
     .brand-wrap { min-width: 0; }
     .brand-wrap .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.1; }
-    .brand-wrap .sub { font-size: 11.5px; opacity: 0.9; margin-top: 3px; }
+    .brand-wrap .sub { font-size: 11px; opacity: 0.88; margin-top: 3px; color: #dbe9e1; }
 
     .user-btn {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
       padding: 6px 10px 6px 7px;
       border-radius: 999px;
@@ -90,7 +94,7 @@
     }
 
     .user-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.22);
       transform: translateY(-1px);
     }
 
@@ -98,7 +102,7 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #ffffff;
+      background: #f7f4ee;
       color: var(--green-dark);
       display: flex;
       align-items: center;
@@ -110,23 +114,224 @@
 
     .user-meta { text-align: left; line-height: 1.15; }
     .user-meta strong { display: block; font-size: 11.5px; }
-    .user-meta span { font-size: 10px; opacity: 0.88; }
+    .user-meta span { font-size: 10px; color: #c7e3d4; }
 
     /* SCROLL AREA */
     .scroll-area {
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 13px 13px 18px;
+      padding: 14px 14px 18px;
     }
 
-    .card {
+    /* HOME GREETING */
+    .greeting-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .greeting-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .greeting-head p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(27, 36, 30, 0.04);
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    /* URGENT ACTION BANNER */
+    .action-alert {
+      background: var(--coral-soft);
+      border: 1px solid var(--red-border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .action-alert:hover { transform: translateY(-1px); }
+
+    .action-alert-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .alert-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .action-alert strong { display: block; font-size: 13px; color: #8c2424; }
+    .action-alert span { display: block; font-size: 11.5px; color: #782626; margin-top: 1px; }
+    .chev { font-size: 18px; font-weight: 700; color: #8c2424; flex-shrink: 0; }
+
+    /* WORKSPACE SPLIT (SALES VS LABORATORY) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .workspace-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px 12px 13px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27, 36, 30, 0.04);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .workspace-card:hover {
+      border-color: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .ws-big-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 8px;
+      border-radius: 14px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ws-big-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--green-dark);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .ws-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+
+    .ws-sub-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    /* QUICK INSIGHTS */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2px 2px 9px;
+    }
+
+    .section-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+
+    .see-more-btn {
+      border: 0;
+      background: transparent;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
+      padding: 12px 7px 11px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(27, 36, 30, 0.03);
+      cursor: pointer;
+    }
+
+    .quick-icon {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 6px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .quick-val { font-size: 14.5px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+    .quick-lbl { font-size: 10.5px; color: var(--muted); margin-top: 3px; line-height: 1.25; }
+    .quick-trend { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 800; color: var(--green-dark); }
+
+    /* CARDS & CHIPS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(27, 36, 30, 0.04);
       width: 100%;
     }
 
@@ -159,9 +364,180 @@
     }
 
     .chip.green { background: var(--green-soft); color: var(--green-dark); }
-    .chip.amber { background: var(--amber-soft); color: #92400e; }
+    .chip.amber { background: var(--amber-soft); color: #8c5211; }
     .chip.red { background: var(--red-soft); color: var(--red); }
     .chip.blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* TIMEFRAME PILLS (1M / 3M / 6M / 1Y) */
+    .period-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .period-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-tint);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .period-btn.active {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      color: #ffffff;
+    }
+
+    /* 3-TAB STOCK & EXPIRY SWITCHER */
+    .stock-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--surface-tint);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 11px;
+      border: 1px solid var(--line);
+    }
+
+    .stock-tab-btn {
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .stock-tab-btn span.cnt {
+      font-size: 9.5px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .stock-tab-btn.active {
+      background: #ffffff;
+      color: var(--green-dark);
+      box-shadow: 0 3px 8px rgba(27, 36, 30, 0.09);
+    }
+
+    /* CLEAN COMPACT TABLES FOR SHOP & LAB */
+    .stock-table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    table.stock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    table.stock-table th {
+      background: var(--surface-tint);
+      color: var(--muted);
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 9px;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    table.stock-table td {
+      padding: 9px 9px;
+      border-bottom: 1px solid #f1ede4;
+      vertical-align: middle;
+    }
+
+    table.stock-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tbl-prod-name {
+      font-weight: 800;
+      color: var(--ink);
+      display: block;
+    }
+
+    .tbl-prod-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    /* DONUT + WASTE OVERVIEW ROW */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .donut-legend {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .donut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .donut-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+    }
+
+    .dot-sm {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ROOT-CAUSE LOSS BREAKDOWN */
+    .cause-row { margin-bottom: 9px; }
+    .cause-row:last-child { margin-bottom: 0; }
+    .cause-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .cause-track {
+      height: 7px;
+      background: var(--surface-tint);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cause-fill { height: 100%; border-radius: 999px; }
 
     /* CONTEXT SIGNALS */
     .context-strip {
@@ -185,11 +561,11 @@
     .ctx-sun { background: #fef9c3; color: #854d0e; border-color: #fde047; }
     .ctx-market { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
     .ctx-data { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
-    .ctx-meteo { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    .ctx-meteo { background: var(--green-soft); color: var(--green-dark); border-color: #b7d7c5; }
 
     /* CHART BOX */
     .chart-box {
-      background: #f8fafc;
+      background: #faf8f3;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 10px;
@@ -216,10 +592,78 @@
       margin-right: 4px;
     }
 
+    /* RECOMMENDATIONS / AI SMART ALERTS */
+    .rec-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      border: 1px solid #c3dccd;
+      color: var(--green-dark);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+
+    .rec-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(27, 36, 30, 0.03);
+    }
+
+    .rec-card:last-child { margin-bottom: 0; }
+
+    .rec-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .rec-body { min-width: 0; flex: 1; }
+    .rec-text { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.32; }
+    .rec-meta { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+    .rec-btn {
+      border: 0;
+      background: var(--green-dark);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .rec-btn:hover { transform: translateY(-1px); }
+
+    .rec-btn.applied {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #9fc4b0;
+    }
+
     /* HIGHLIGHTED PRODUCT LIST CASE */
     .product-case {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
+      background: var(--surface-tint);
+      border: 1.5px solid #d5cec0;
       border-radius: 16px;
       padding: 10px;
     }
@@ -247,9 +691,9 @@
     .product-card:last-child { margin-bottom: 0; }
 
     .product-card.selected {
-      background: #f0fdf4;
-      border-color: var(--green);
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.14);
+      background: #f2f8f4;
+      border-color: var(--green-dark);
+      box-shadow: 0 6px 16px rgba(31, 75, 56, 0.13);
       transform: translateY(-1px);
     }
 
@@ -260,16 +704,12 @@
       gap: 8px;
     }
 
-    .prod-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--ink);
-    }
+    .prod-name { font-size: 13px; font-weight: 800; color: var(--ink); }
 
     .prod-qty-line {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: 6px;
       font-size: 11.5px;
       font-weight: 700;
@@ -278,7 +718,7 @@
     }
 
     .prod-qty-pill {
-      background: #f1f5f9;
+      background: var(--surface-tint);
       padding: 2px 7px;
       border-radius: 7px;
     }
@@ -294,16 +734,16 @@
       font-size: 10px;
       font-weight: 600;
       color: var(--green-dark);
-      background: #dcfce7;
+      background: var(--green-soft);
       padding: 2px 7px;
       border-radius: 999px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .action-bar {
       margin-top: 9px;
       padding-top: 9px;
-      border-top: 1px dashed #cbd5e1;
+      border-top: 1px dashed #d5cec0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -315,14 +755,14 @@
       align-items: center;
       gap: 6px;
       background: #fff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d5cec0;
       border-radius: 9px;
       padding: 2px 6px;
     }
 
     .qty-stepper button {
       border: 0;
-      background: #f1f5f9;
+      background: var(--surface-tint);
       color: var(--ink);
       width: 22px;
       height: 22px;
@@ -340,7 +780,7 @@
 
     .confirm-btn {
       border: 0;
-      background: var(--green);
+      background: var(--green-dark);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -359,7 +799,7 @@
     }
 
     .kpi-box {
-      background: #f8fafc;
+      background: #faf8f3;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 9px 8px;
@@ -367,8 +807,33 @@
       min-width: 0;
     }
 
-    .kpi-val { font-size: 15px; font-weight: 800; }
+    .kpi-val { font-size: 14.5px; font-weight: 800; }
     .kpi-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .ocr-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      border: 1px dashed #9fc4b0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+    }
+
+    .ocr-btn {
+      border: 0;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
     .expiry-group {
       border-radius: 14px;
@@ -378,9 +843,9 @@
     }
 
     .expiry-group:last-child { margin-bottom: 0; }
-    .group-today { background: #fff5f5; border-color: var(--red-border); }
-    .group-week { background: #fffbeb; border-color: var(--amber-border); }
-    .group-safe { background: #f0fdf4; border-color: #bbf7d0; }
+    .group-today { background: #fff6f6; border-color: var(--red-border); }
+    .group-week { background: #fffbf2; border-color: var(--amber-border); }
+    .group-safe { background: #f3f9f5; border-color: #bfe0cd; }
 
     .group-header {
       display: flex;
@@ -393,11 +858,11 @@
     }
 
     .group-today .group-header { color: var(--red); }
-    .group-week .group-header { color: #b45309; }
+    .group-week .group-header { color: var(--amber); }
     .group-safe .group-header { color: var(--green-dark); }
 
     .expiry-item {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       border-radius: 10px;
       padding: 8px 10px;
       margin-top: 6px;
@@ -406,15 +871,15 @@
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      border: 1px solid rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(27, 36, 30, 0.06);
     }
 
     .expiry-item > div { min-width: 0; flex: 1; }
     .expiry-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
 
     .hygiene-case {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
+      border: 1px solid #d5cec0;
+      background: var(--surface-tint);
       border-radius: 14px;
       padding: 10px 12px;
       margin-bottom: 10px;
@@ -448,7 +913,7 @@
     .check-left input[type="checkbox"] {
       width: 17px;
       height: 17px;
-      accent-color: var(--green);
+      accent-color: var(--green-dark);
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -456,32 +921,32 @@
     .muted { color: var(--muted); font-size: 11.5px; }
     .hidden { display: none !important; }
 
-    /* HIGHLIGHTED BOTTOM NAVIGATION */
+    /* HIGHLIGHTED 5-TAB BOTTOM NAVIGATION */
     .bottom-dock-wrap {
-      padding: 8px 11px 12px;
-      background: linear-gradient(to top, #e2e8f0 0%, rgba(243, 246, 244, 0.94) 100%);
-      border-top: 1px solid #cbd5e1;
+      padding: 8px 10px 12px;
+      background: linear-gradient(to top, #e7e1d5 0%, rgba(247, 244, 238, 0.96) 100%);
+      border-top: 1px solid #dcd5c7;
       flex-shrink: 0;
     }
 
     .bottom-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       background: var(--surface);
-      padding: 6px;
+      padding: 5px;
       border-radius: 22px;
-      border: 1.5px solid #cbd5e1;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+      border: 1.5px solid #d8d0c1;
+      box-shadow: 0 10px 24px rgba(27, 36, 30, 0.12);
     }
 
     .nav-btn {
       position: relative;
       border: 0;
       background: transparent;
-      border-radius: 16px;
-      padding: 8px 4px 7px;
-      font-size: 11px;
+      border-radius: 15px;
+      padding: 7px 2px 6px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -493,8 +958,8 @@
     }
 
     .nav-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2.1;
@@ -504,13 +969,13 @@
       background: var(--green-dark);
       color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(20, 83, 45, 0.28);
+      box-shadow: 0 6px 14px rgba(31, 75, 56, 0.28);
     }
 
     .nav-btn.active::after {
       content: "";
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
       background: var(--green-bright);
       margin-top: 1px;
@@ -521,7 +986,7 @@
       position: absolute;
       top: 0; right: 0; bottom: 0; left: 0;
       width: 100%; height: 100%;
-      background: rgba(9, 15, 26, 0.68);
+      background: rgba(18, 25, 20, 0.68);
       backdrop-filter: blur(3px);
       display: flex;
       align-items: flex-end;
@@ -542,7 +1007,7 @@
     }
 
     .hero-roi {
-      background: linear-gradient(135deg, #0f172a 0%, #14532d 100%);
+      background: linear-gradient(135deg, #16231c 0%, var(--green-dark) 100%);
       color: #fff;
       border-radius: 18px;
       padding: 14px;
@@ -553,7 +1018,7 @@
     .hero-roi .big-num {
       font-size: 24px;
       font-weight: 900;
-      color: #86efac;
+      color: #a7f3d0;
       margin: 4px 0;
       line-height: 1.15;
     }
@@ -567,7 +1032,7 @@
 
     .close-btn {
       border: 0;
-      background: #f1f5f9;
+      background: var(--surface-tint);
       color: var(--ink);
       border-radius: 999px;
       padding: 6px 12px;
@@ -577,7 +1042,6 @@
       flex-shrink: 0;
     }
 
-    /* VISUAL OWNER BENEFIT TILES */
     .benefit-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -586,7 +1050,7 @@
     }
 
     .benefit-tile {
-      background: #f8fafc;
+      background: #faf8f3;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 10px;
@@ -602,23 +1066,9 @@
       gap: 6px;
     }
 
-    .benefit-icon {
-      font-size: 16px;
-      line-height: 1;
-    }
-
-    .benefit-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-top: 2px;
-    }
-
-    .benefit-sub {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.3;
-    }
+    .benefit-icon { font-size: 16px; line-height: 1; }
+    .benefit-title { font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .benefit-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
   </style>
 </head>
 <body>
@@ -641,148 +1091,415 @@
 
     <!-- MAIN CONTENT -->
     <div class="scroll-area">
-      <!-- 1. INSIGHTS & CHARTS -->
+      <!-- 0. HOME OVERVIEW -->
       <div id="view-home">
+        <div class="greeting-head">
+          <div>
+            <h2>Good morning, Julien!</h2>
+            <p>Here's your overview for today.</p>
+          </div>
+          <button class="bell-btn" type="button" onclick="openTab('expiry')" title="View Expiry Alerts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b241e" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="bell-dot"></span>
+          </button>
+        </div>
+
+        <div class="action-alert" onclick="openStockView('expiry')">
+          <div class="action-alert-left">
+            <div class="alert-dot">!</div>
+            <div>
+              <strong>2 actions required</strong>
+              <span>Check expiring ingredients (CHF 198 due today)</span>
+            </div>
+          </div>
+          <span class="chev">&rsaquo;</span>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="workspace-card" onclick="openStockView('shop')">
+            <div class="ws-big-icon">
+              <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div class="ws-title">Sales</div>
+            <div class="ws-sub-row"><span>Shop floor stock</span> <strong>&rsaquo;</strong></div>
+          </div>
+
+          <div class="workspace-card" onclick="openStockView('lab')">
+            <div class="ws-big-icon">
+              <svg viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+            </div>
+            <div class="ws-title">Laboratory</div>
+            <div class="ws-sub-row"><span>Production stock</span> <strong>&rsaquo;</strong></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>Quick insights</h3>
+          <button class="see-more-btn" type="button" onclick="openTab('insights')">See more &rsaquo;</button>
+        </div>
+
+        <div class="quick-grid">
+          <div class="quick-card" onclick="openTab('insights')">
+            <div class="quick-icon" style="background:var(--green-soft);color:var(--green-dark);">🗑️</div>
+            <div class="quick-val">2.1 kg</div>
+            <div class="quick-lbl">waste today</div>
+            <span class="quick-trend">&darr; -30%</span>
+          </div>
+
+          <div class="quick-card" onclick="openOwnerModal()">
+            <div class="quick-icon" style="background:var(--amber-soft);color:var(--amber);">💰</div>
+            <div class="quick-val">CHF 286</div>
+            <div class="quick-lbl">monthly loss avoided</div>
+            <span class="quick-trend" style="color:var(--green-mid);">5.8x ROI</span>
+          </div>
+
+          <div class="quick-card" onclick="openTab('hygiene')">
+            <div class="quick-icon" style="background:var(--green-soft);color:var(--green-dark);">🌿</div>
+            <div class="quick-val">Good job!</div>
+            <div class="quick-lbl">3/4 hygiene checks OK</div>
+            <span class="quick-trend">Keep going!</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-head">
+            <div><h3 class="card-title">Today's AI Prep & Hygiene Snapshot</h3></div>
+            <span class="chip green">Owner Approved</span>
+          </div>
+          <p class="muted" style="margin:0 0 8px;">
+            ☀️ 15°C Sunny · 🧺 Saturday Market: <strong>115 Croissants</strong> approved for morning batch; <strong>1 hygiene signature</strong> pending before closing.
+          </p>
+          <div style="display:flex;gap:8px;">
+            <button class="confirm-btn" type="button" onclick="openTab('ai')">Review AI Prep</button>
+            <button class="close-btn" type="button" onclick="openTab('hygiene')">Open Hygiene</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. ANALYTICS -->
+      <div id="view-insights" class="hidden">
+        <div class="period-bar">
+          <button id="p-1m" class="period-btn" type="button" onclick="setAnalyticsPeriod('1m')">1M</button>
+          <button id="p-3m" class="period-btn" type="button" onclick="setAnalyticsPeriod('3m')">3M</button>
+          <button id="p-6m" class="period-btn" type="button" onclick="setAnalyticsPeriod('6m')">6M</button>
+          <button id="p-1y" class="period-btn active" type="button" onclick="setAnalyticsPeriod('1y')">1Y</button>
+        </div>
+
         <div class="card">
           <div class="card-head">
-            <div><h3 class="card-title">Daily Food Waste: Before vs. With NoWaste</h3></div>
-            <span class="chip green">-30% Waste</span>
+            <div><h3 class="card-title" id="trend-title">Sales vs. Waste Trend (CHF)</h3></div>
+            <div style="display:flex;gap:10px;align-items:center;font-size:11px;font-weight:700;">
+              <span style="display:inline-flex;align-items:center;gap:4px;color:var(--green-dark);">
+                <span class="dot-sm" style="background:var(--green-dark);"></span>Sales
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:4px;color:var(--red);">
+                <span class="dot-sm" style="background:var(--coral);"></span>Waste
+              </span>
+            </div>
           </div>
 
-          <div style="display:flex;gap:14px;align-items:center;font-size:11px;font-weight:700;margin-bottom:6px;color:#334155;">
-            <span style="display:inline-flex;align-items:center;gap:5px;">
-              <span style="width:10px;height:10px;border-radius:3px;background:#f87171;display:inline-block;"></span>
-              Before (Waste in CHF)
-            </span>
-            <span style="display:inline-flex;align-items:center;gap:5px;">
-              <span style="width:10px;height:10px;border-radius:3px;background:#16a34a;display:inline-block;"></span>
-              With NoWaste (Waste in CHF)
-            </span>
-          </div>
+          <svg viewBox="0 0 320 132" width="100%" height="132">
+            <defs>
+              <linearGradient id="salesGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4d7c63" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#4d7c63" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
 
-          <svg viewBox="0 0 320 124" width="100%" height="124">
-            <line x1="38" y1="96" x2="310" y2="96" stroke="#e2e8f0" stroke-width="1"/>
-            <text x="33" y="99" font-size="9.5" fill="#64748b" text-anchor="end">CHF 0</text>
-            <line x1="38" y1="60" x2="310" y2="60" stroke="#f1f5f9" stroke-width="1"/>
-            <text x="33" y="63" font-size="9.5" fill="#64748b" text-anchor="end">CHF 40</text>
-            <line x1="38" y1="24" x2="310" y2="24" stroke="#f1f5f9" stroke-width="1"/>
-            <text x="33" y="27" font-size="9.5" fill="#64748b" text-anchor="end">CHF 80</text>
+            <line x1="42" y1="102" x2="306" y2="102" stroke="#e5dfd3" stroke-width="1"/>
+            <text x="36" y="105" font-size="9.5" fill="#667068" text-anchor="end">0</text>
 
-            <rect x="52" y="44" width="13" height="52" rx="4" fill="#f87171"/>
-            <rect x="67" y="60" width="13" height="36" rx="4" fill="#16a34a"/>
-            <text x="66" y="112" font-size="10" fill="#64748b" text-anchor="middle">Mon</text>
+            <line x1="42" y1="74" x2="306" y2="74" stroke="#f1ede4" stroke-width="1"/>
+            <text x="36" y="77" font-size="9.5" fill="#667068" text-anchor="end">6k</text>
 
-            <rect x="102" y="50" width="13" height="46" rx="4" fill="#f87171"/>
-            <rect x="117" y="64" width="13" height="32" rx="4" fill="#16a34a"/>
-            <text x="116" y="112" font-size="10" fill="#64748b" text-anchor="middle">Tue</text>
+            <line x1="42" y1="46" x2="306" y2="46" stroke="#f1ede4" stroke-width="1"/>
+            <text x="36" y="49" font-size="9.5" fill="#667068" text-anchor="end">12k</text>
 
-            <rect x="152" y="38" width="13" height="58" rx="4" fill="#f87171"/>
-            <rect x="167" y="55" width="13" height="41" rx="4" fill="#16a34a"/>
-            <text x="166" y="112" font-size="10" fill="#64748b" text-anchor="middle">Wed</text>
+            <line x1="42" y1="18" x2="306" y2="18" stroke="#f1ede4" stroke-width="1"/>
+            <text x="36" y="21" font-size="9.5" fill="#667068" text-anchor="end">18k</text>
 
-            <rect x="202" y="52" width="13" height="44" rx="4" fill="#f87171"/>
-            <rect x="217" y="65" width="13" height="31" rx="4" fill="#16a34a"/>
-            <text x="216" y="112" font-size="10" fill="#64748b" text-anchor="middle">Thu</text>
+            <polygon id="sales-area" fill="url(#salesGrad)"
+              points="52,102 52,58 112,68 172,46 232,36 292,28 292,102"/>
 
-            <rect x="252" y="26" width="13" height="70" rx="4" fill="#f87171"/>
-            <rect x="267" y="47" width="13" height="49" rx="4" fill="#16a34a"/>
-            <text x="266" y="112" font-size="10" fill="#64748b" text-anchor="middle">Wknd</text>
+            <polyline id="sales-line" fill="none" stroke="#1f4b38" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+              points="52,58 112,68 172,46 232,36 292,28"/>
+
+            <polyline id="waste-line" fill="none" stroke="#f07d7d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+              points="52,82 112,85 172,88 232,91 292,93"/>
+
+            <rect x="206" y="10" width="52" height="18" rx="9" fill="#1f4b38"/>
+            <text id="trend-badge" x="232" y="22" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">+15%</text>
+
+            <text id="xl-1" x="52" y="118" font-size="10" fill="#667068" text-anchor="middle">Jan</text>
+            <text id="xl-2" x="112" y="118" font-size="10" fill="#667068" text-anchor="middle">Apr</text>
+            <text id="xl-3" x="172" y="118" font-size="10" fill="#667068" text-anchor="middle">Jul</text>
+            <text id="xl-4" x="232" y="118" font-size="10" fill="#667068" text-anchor="middle">Oct</text>
+            <text id="xl-5" x="292" y="118" font-size="10" fill="#667068" text-anchor="middle">Dec</text>
           </svg>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">Waste Overview (Production Share)</h3></div>
+            <span class="chip green" id="waste-cut-chip">-30% vs Baseline</span>
+          </div>
+
+          <div class="donut-wrap">
+            <svg width="106" height="106" viewBox="0 0 106 106">
+              <circle cx="53" cy="53" r="38" fill="none" stroke="#e4efe8" stroke-width="13"/>
+              <circle id="donut-sold-arc" cx="53" cy="53" r="38" fill="none" stroke="#4d7c63" stroke-width="13"
+                stroke-dasharray="223.5 238.8" transform="rotate(-90 53 53)"/>
+              <circle id="donut-waste-arc" cx="53" cy="53" r="38" fill="none" stroke="#f07d7d" stroke-width="13"
+                stroke-dasharray="15.3 238.8" stroke-dashoffset="-223.5" transform="rotate(-90 53 53)"/>
+              <text id="donut-center-pct" x="53" y="57" font-size="16" font-weight="900" fill="#1b241e" text-anchor="middle">6.4%</text>
+            </svg>
+
+            <div class="donut-legend">
+              <div class="donut-row">
+                <span class="donut-left"><span class="dot-sm" style="background:#4d7c63;"></span>Sold</span>
+                <span id="donut-sold-val">93.6%</span>
+              </div>
+              <div class="donut-row">
+                <span class="donut-left"><span class="dot-sm" style="background:#f07d7d;"></span>Wasted</span>
+                <span id="donut-waste-val" style="color:var(--red);">6.4%</span>
+              </div>
+              <div class="muted" id="donut-chf-note" style="font-size:11px;border-top:1px solid var(--line);padding-top:6px;">
+                Down from 9.2% baseline · <strong>CHF 286/mo saved</strong>
+              </div>
+            </div>
+          </div>
 
           <div class="kpi-grid">
             <div class="kpi-box">
-              <div class="kpi-val" style="color:var(--green);">CHF 286</div>
+              <div class="kpi-val" style="color:var(--green-dark);" id="kpi-saved">CHF 286</div>
               <div class="kpi-lbl">Saved / Mo</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-val">18h</div>
-              <div class="kpi-lbl">Admin Saved</div>
+              <div class="kpi-val" id="kpi-net">CHF 237</div>
+              <div class="kpi-lbl">Net Gain (Pro)</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-val" style="color:var(--blue);">5.8x</div>
-              <div class="kpi-lbl">ROI vs CHF 49</div>
+              <div class="kpi-val" style="color:var(--green-mid);" id="kpi-roi">5.8x</div>
+              <div class="kpi-lbl">Direct ROI</div>
             </div>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" style="margin-bottom:0;">
           <div class="card-head">
-            <div><h3 class="card-title">Tap Julien's Profile Above</h3></div>
-            <span class="chip blue">Owner ROI View</span>
+            <div><h3 class="card-title">Where Losses Happen (CHF / Mo)</h3></div>
+            <span class="chip amber">Root Cause</span>
           </div>
-          <p class="muted" style="margin:0;">
-            Click <strong>Julien · Patron</strong> in the top-right corner to inspect executive savings, audit readiness, and payback impact.
-          </p>
+          <div class="cause-row">
+            <div class="cause-meta"><span>Unsold End-of-Day Batch</span><span>CHF 390 (45%)</span></div>
+            <div class="cause-track"><div class="cause-fill" style="width:45%;background:var(--amber);"></div></div>
+          </div>
+          <div class="cause-row">
+            <div class="cause-meta"><span>Missed FIFO / Expired Dairy</span><span>CHF 295 (34%)</span></div>
+            <div class="cause-track"><div class="cause-fill" style="width:34%;background:var(--coral);"></div></div>
+          </div>
+          <div class="cause-row">
+            <div class="cause-meta"><span>Over-Order & Prep Trim</span><span>CHF 182 (21%)</span></div>
+            <div class="cause-track"><div class="cause-fill" style="width:21%;background:var(--green-mid);"></div></div>
+          </div>
         </div>
       </div>
 
-      <!-- 2. EXPIRY GROUPS (TODAY / THIS WEEK / LATER) -->
+      <!-- 2. EXPIRY & STOCK (3 TABLES: EXPIRING INGREDIENTS / SHOP STOCK / LAB STOCK) -->
       <div id="view-expiry" class="hidden">
-        <div class="card">
+        <div class="card" style="margin-bottom:0;">
           <div class="card-head">
-            <div><h3 class="card-title">Goods Expiry & FIFO Groups</h3></div>
-            <span class="chip amber">Priority View</span>
+            <div><h3 class="card-title">Stock &amp; Expiry Control</h3></div>
+            <span class="chip amber">3 Views</span>
           </div>
 
-          <div class="expiry-group group-today">
-            <div class="group-header">
-              <span>Expires Today · Urgent</span>
-              <span class="chip red">Red Alert</span>
+          <!-- 3 DEDICATED TABS -->
+          <div class="stock-tabs">
+            <button id="st-btn-expiry" class="stock-tab-btn active" type="button" onclick="switchStockTab('expiry')">
+              <span>Expiring</span>
+              <span class="cnt">5 batches</span>
+            </button>
+            <button id="st-btn-shop" class="stock-tab-btn" type="button" onclick="switchStockTab('shop')">
+              <span>Shop Stock</span>
+              <span class="cnt">4 products</span>
+            </button>
+            <button id="st-btn-lab" class="stock-tab-btn" type="button" onclick="switchStockTab('lab')">
+              <span>Laboratory</span>
+              <span class="cnt">4 items</span>
+            </button>
+          </div>
+
+          <div class="ocr-bar">
+            <div>
+              <strong>Delivery Note OCR</strong>
+              <div class="muted" id="ocr-msg">Scan supplier invoice to log batch &amp; FIFO date</div>
             </div>
-            <div class="expiry-item">
-              <div>
-                <strong>Beurre AOP (#B-104) · 18 kg</strong>
-                <small>CHF 144 value · Use in morning batch first</small>
+            <button class="ocr-btn" type="button" onclick="scanOcrDemo()">+ Scan OCR</button>
+          </div>
+
+          <!-- TABLE 1: EXPIRING INGREDIENTS (TODAY / THIS WEEK / LATER) -->
+          <div id="st-panel-expiry">
+            <div class="expiry-group group-today">
+              <div class="group-header">
+                <span>Expires Today · Urgent</span>
+                <span class="chip red">Red Alert</span>
               </div>
-              <span class="chip red">Today</span>
+              <div class="expiry-item">
+                <div>
+                  <strong>Beurre AOP (#B-104) · 18 kg</strong>
+                  <small>Ingredient · CHF 144 · Use in morning dough first</small>
+                </div>
+                <span class="chip red">Today</span>
+              </div>
+              <div class="expiry-item">
+                <div>
+                  <strong>Fresh Yeast &amp; Milk (#M-08) · 12 L</strong>
+                  <small>Ingredient · CHF 54 · Prioritize in today's prep</small>
+                </div>
+                <span class="chip red">Today</span>
+              </div>
             </div>
-            <div class="expiry-item">
-              <div>
-                <strong>Lake Perch Fillets (#P-12) · 6 kg</strong>
-                <small>CHF 158 value · Lunch special priority</small>
+
+            <div class="expiry-group group-week" id="week-group">
+              <div class="group-header">
+                <span>Expires This Week · Plan Ahead</span>
+                <span class="chip amber">Amber</span>
               </div>
-              <span class="chip red">Today</span>
+              <div class="expiry-item">
+                <div>
+                  <strong>Crème Pâtissière (#C-22) · 9 L</strong>
+                  <small>Ingredient · CHF 54 · Due in 2 days (OCR logged)</small>
+                </div>
+                <span class="chip amber">2d left</span>
+              </div>
+              <div class="expiry-item">
+                <div>
+                  <strong>Fresh Strawberries (#F-19) · 5 kg</strong>
+                  <small>Ingredient · CHF 45 · Due in 3 days (tartelettes)</small>
+                </div>
+                <span class="chip amber">3d left</span>
+              </div>
+            </div>
+
+            <div class="expiry-group group-safe">
+              <div class="group-header">
+                <span>Healthy Ingredients · Later</span>
+                <span class="chip green">Safe</span>
+              </div>
+              <div class="expiry-item">
+                <div>
+                  <strong>Farine Tradition T55 (#F-89) · 120 kg</strong>
+                  <small>Ingredient · CHF 168 · 45 days remaining</small>
+                </div>
+                <span class="chip green">45d left</span>
+              </div>
             </div>
           </div>
 
-          <div class="expiry-group group-week">
-            <div class="group-header">
-              <span>Expires This Week · Plan Ahead</span>
-              <span class="chip amber">Amber / Orange</span>
-            </div>
-            <div class="expiry-item">
-              <div>
-                <strong>Crème Pâtissière (#C-22) · 9 L</strong>
-                <small>CHF 54 value · Due in 2 days (OCR logged)</small>
-              </div>
-              <span class="chip amber">2d left</span>
-            </div>
-            <div class="expiry-item">
-              <div>
-                <strong>Fresh Herbs & Cream (#H-05) · 4 kg</strong>
-                <small>CHF 48 value · Due in 4 days</small>
-              </div>
-              <span class="chip amber">4d left</span>
+          <!-- TABLE 2: SHOP FLOOR PRODUCTS (IN STORE) -->
+          <div id="st-panel-shop" class="hidden">
+            <div class="stock-table-wrap">
+              <table class="stock-table">
+                <thead>
+                  <tr>
+                    <th>Shop Product</th>
+                    <th>In Store</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="tbl-prod-name">Croissants au Beurre</span>
+                      <span class="tbl-prod-sub">Morning batch · Display #1</span>
+                    </td>
+                    <td><strong>68 u</strong></td>
+                    <td><span class="chip green">On Track</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="tbl-prod-name">Pains au Chocolat</span>
+                      <span class="tbl-prod-sub">Morning batch · Display #1</span>
+                    </td>
+                    <td><strong>42 u</strong></td>
+                    <td><span class="chip amber">Low Stock</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="tbl-prod-name">Baguette Tradition</span>
+                      <span class="tbl-prod-sub">Counter rack · Fresh bake</span>
+                    </td>
+                    <td><strong>95 u</strong></td>
+                    <td><span class="chip green">OK</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="tbl-prod-name">Tartelette Saison</span>
+                      <span class="tbl-prod-sub">Chilled case · 4°C</span>
+                    </td>
+                    <td><strong>14 u</strong></td>
+                    <td><span class="chip red">Sell Today</span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div class="expiry-group group-safe">
-            <div class="group-header">
-              <span>Healthy Stock · Later</span>
-              <span class="chip green">Safe</span>
-            </div>
-            <div class="expiry-item">
-              <div>
-                <strong>Farine Tradition (#F-89) · 120 kg</strong>
-                <small>CHF 168 value · 45 days remaining</small>
-              </div>
-              <span class="chip green">45d left</span>
+          <!-- TABLE 3: LABORATORY STOCK (IN LAB / PREP) -->
+          <div id="st-panel-lab" class="hidden">
+            <div class="stock-table-wrap">
+              <table class="stock-table">
+                <thead>
+                  <tr>
+                    <th>Laboratory Item</th>
+                    <th>In Lab</th>
+                    <th>FIFO / Stage</th>
+                  </tr>
+                </thead>
+                <tbody id="lab-table-body">
+                  <tr>
+                    <td>
+                      <span class="tbl-prod-name">Croissant Dough Tray</span>
+                      <span class="tbl-prod-sub">Cold prover · Ready to bake</span>
+                    </td>
+                    <td><strong>50 u</strong></td>
+                    <td><span class="chip blue">Proofing</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="tbl-prod-name">Beurre AOP (#B-104)</span>
+                      <span class="tbl-prod-sub">Lamination station</span>
+                    </td>
+                    <td><strong>18 kg</strong></td>
+                    <td><span class="chip red">Today</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="tbl-prod-name">Crème Pâtissière (#C-22)</span>
+                      <span class="tbl-prod-sub">Pastry chiller #2</span>
+                    </td>
+                    <td><strong>9 L</strong></td>
+                    <td><span class="chip amber">2d left</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="tbl-prod-name">Farine Tradition T55</span>
+                      <span class="tbl-prod-sub">Dry store · Silo #1</span>
+                    </td>
+                    <td><strong>120 kg</strong></td>
+                    <td><span class="chip green">45d left</span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. AI PREP & DEMAND FORECAST (INTERACTIVE WITH PRODUCT LIST) -->
+      <!-- 3. AI PREP & DEMAND FORECAST -->
       <div id="view-ai" class="hidden">
         <div class="card">
           <div class="card-head">
@@ -797,38 +1514,57 @@
             <span class="ctx-badge ctx-meteo">🌦️ MeteoSwiss</span>
           </div>
 
-          <div class="chart-box">
+          <div class="rec-banner">
+            <span>💡</span>
+            <span>Based on past trends &amp; local context — owner check required</span>
+          </div>
+
+          <div class="rec-card">
+            <div class="rec-icon-box">🥐</div>
+            <div class="rec-body">
+              <div class="rec-text">Expect a sales peak for croissants next Saturday (+18%).</div>
+              <div class="rec-meta" id="rec-meta-croissant">Suggested adjustment: 115 u &rarr; 135 u</div>
+            </div>
+            <button id="rec-btn-croissant" class="rec-btn" type="button" onclick="applyRecommendation('croissant', 135)">Prepare more</button>
+          </div>
+
+          <div class="rec-card">
+            <div class="rec-icon-box">☀️</div>
+            <div class="rec-body">
+              <div class="rec-text">Warm &amp; sunny 15°C forecast: trim seasonal tartelettes (-20%) to cut unsold risk.</div>
+              <div class="rec-meta" id="rec-meta-tarte">Suggested cap: 24 u &rarr; 20 u</div>
+            </div>
+            <button id="rec-btn-tarte" class="rec-btn" type="button" onclick="applyRecommendation('tarte', 20)">Adjust prep</button>
+          </div>
+
+          <div class="chart-box" style="margin-top:10px;">
             <div class="chart-legend">
               <span id="chart-product-label" style="color:var(--ink);font-weight:800;">Croissants au Beurre</span>
               <span>
                 <span class="legend-dot" style="background:#94a3b8;"></span>Avg day
-                <span class="legend-dot" style="background:#16a34a;margin-left:6px;"></span>Today forecast
+                <span class="legend-dot" style="background:#1f4b38;margin-left:6px;"></span>Today forecast
               </span>
             </div>
 
-            <svg id="product-chart-svg" viewBox="0 0 320 128" width="100%" height="128">
-              <rect id="peak-band" x="228" y="8" width="72" height="92" rx="10" fill="#dcfce7" opacity="0.75"/>
-              <text id="peak-callout" x="264" y="21" font-size="9.5" font-weight="800" fill="#14532d" text-anchor="middle">PEAK · 58 u</text>
+            <svg id="product-chart-svg" viewBox="0 0 320 124" width="100%" height="124">
+              <rect id="peak-band" x="228" y="8" width="72" height="90" rx="10" fill="#e4efe8" opacity="0.9"/>
+              <text id="peak-callout" x="264" y="21" font-size="9.5" font-weight="800" fill="#1f4b38" text-anchor="middle">PEAK · 58 u</text>
 
-              <line x1="16" y1="98" x2="304" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="16" y1="96" x2="304" y2="96" stroke="#d5cec0" stroke-width="1"/>
 
-              <polyline id="avg-line" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"
-                points="44,78 154,60 264,38"/>
+              <polyline id="avg-line" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"
+                points="44,82 154,66 264,46"/>
 
-              <polyline id="fc-line" fill="none" stroke="#16a34a" stroke-width="3"
-                points="44,72 154,50 264,29"/>
+              <polyline id="fc-line" fill="none" stroke="#1f4b38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                points="44,74 154,52 264,31"/>
 
-              <circle id="pt-06" cx="44" cy="72" r="4" fill="#16a34a"/>
-              <circle id="pt-10" cx="154" cy="50" r="4" fill="#16a34a"/>
-              <circle id="pt-pk" cx="264" cy="29" r="5.5" fill="#14532d"/>
+              <text id="lbl-u-06" x="44" y="67" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">26 u</text>
+              <text id="lbl-u-10" x="154" y="45" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">36 u</text>
+              <text id="lbl-u-pk" x="264" y="46" font-size="9.5" font-weight="800" fill="#1f4b38" text-anchor="middle">58 u</text>
 
-              <text id="lbl-u-06" x="44" y="64" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">26 u</text>
-              <text id="lbl-u-10" x="154" y="42" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">36 u</text>
-              <text id="lbl-u-pk" x="264" y="45" font-size="9.5" font-weight="800" fill="#14532d" text-anchor="middle">58 u</text>
-
-              <text x="44" y="114" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">06h</text>
-              <text x="154" y="114" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">10h</text>
-              <text id="lbl-t-pk" x="264" y="114" font-size="10" font-weight="800" fill="#14532d" text-anchor="middle">Peak (11h)</text>
+              <text x="44" y="112" font-size="10" font-weight="700" fill="#667068" text-anchor="middle">06h</text>
+              <text x="154" y="112" font-size="10" font-weight="700" fill="#667068" text-anchor="middle">10h</text>
+              <text id="lbl-t-pk" x="264" y="112" font-size="10" font-weight="800" fill="#1f4b38" text-anchor="middle">Peak (11h)</text>
             </svg>
           </div>
 
@@ -845,7 +1581,7 @@
               </div>
               <div class="prod-qty-line">
                 <span class="prod-qty-pill">AI suggested: <strong id="sug-croissant">120 u</strong></span>
-                <span class="prod-qty-pill" style="background:#dcfce7;color:#14532d;">Planned: <strong id="done-croissant">115 u</strong></span>
+                <span class="prod-qty-pill" style="background:var(--green-soft);color:var(--green-dark);">Planned: <strong id="done-croissant">115 u</strong></span>
               </div>
               <div class="prod-insight">
                 Owner trimmed 5 u for safer morning margin; peak sales hit between 10h and 11h.
@@ -918,7 +1654,7 @@
           <div class="hygiene-case">
             <div class="card-head" style="margin-bottom:6px;">
               <div><span style="font-size:12px;font-weight:800;">Morning Hygiene Case · Cold Room 3.4°C</span></div>
-              <span class="chip blue">Audit Ready</span>
+              <span class="chip blue" id="audit-status-chip">1 Pending</span>
             </div>
 
             <label class="check-case">
@@ -957,12 +1693,17 @@
       </div>
     </div>
 
-    <!-- HIGHLIGHTED BOTTOM NAVIGATION -->
+    <!-- HIGHLIGHTED 5-TAB BOTTOM NAVIGATION -->
     <div class="bottom-dock-wrap">
       <div class="bottom-nav">
         <button id="b-home" class="nav-btn active" type="button" onclick="openTab('home')">
           <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M9 21V9h6v12"/></svg>
-          <span>Insights</span>
+          <span>Home</span>
+        </button>
+
+        <button id="b-insights" class="nav-btn" type="button" onclick="openTab('insights')">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Analytics</span>
         </button>
 
         <button id="b-expiry" class="nav-btn" type="button" onclick="openTab('expiry')">
@@ -1005,16 +1746,15 @@
 
         <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
           <div class="kpi-box">
-            <div class="kpi-val" style="color:var(--green);">CHF 3,432</div>
+            <div class="kpi-val" style="color:var(--green-dark);">CHF 3,432</div>
             <div class="kpi-lbl">Annualized Net Gain</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-val" style="color:var(--blue);">~5.8 mos</div>
+            <div class="kpi-val" style="color:var(--green-mid);">~5.8 mos</div>
             <div class="kpi-lbl">Modeled Payback</div>
           </div>
         </div>
 
-        <!-- VISUAL OWNER BENEFITS GRID -->
         <div class="benefit-grid">
           <div class="benefit-tile">
             <div class="benefit-top">
@@ -1057,6 +1797,73 @@
   </div>
 
   <script>
+    const analyticsPeriods = {
+      "1m": {
+        labels: ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Now"],
+        salesPts: "52,64 112,56 172,50 232,42 292,36",
+        areaPts: "52,102 52,64 112,56 172,50 232,42 292,36 292,102",
+        wastePts: "52,80 112,84 172,88 232,91 292,94",
+        badge: "+12%",
+        wastePct: "6.4%",
+        soldPct: "93.6%",
+        soldArc: "223.5 238.8",
+        wasteArc: "15.3 238.8",
+        wasteOffset: "-223.5",
+        saved: "CHF 286",
+        net: "CHF 237",
+        roi: "5.8x",
+        note: "Down from 9.2% baseline · <strong>CHF 286/mo saved</strong>"
+      },
+      "3m": {
+        labels: ["Sep", "Oct", "Nov", "Dec", "Target"],
+        salesPts: "52,68 112,58 172,48 232,38 292,32",
+        areaPts: "52,102 52,68 112,58 172,48 232,38 292,32 292,102",
+        wastePts: "52,79 112,84 172,89 232,92 292,94",
+        badge: "+14%",
+        wastePct: "6.8%",
+        soldPct: "93.2%",
+        soldArc: "222.6 238.8",
+        wasteArc: "16.2 238.8",
+        wasteOffset: "-222.6",
+        saved: "CHF 858",
+        net: "CHF 711",
+        roi: "5.8x",
+        note: "3-month cumulative avoided waste · <strong>CHF 711 net</strong>"
+      },
+      "6m": {
+        labels: ["Jul", "Aug", "Sep", "Oct", "Dec"],
+        salesPts: "52,62 112,70 172,54 232,40 292,30",
+        areaPts: "52,102 52,62 112,70 172,54 232,40 292,30 292,102",
+        wastePts: "52,78 112,81 172,86 232,90 292,93",
+        badge: "+15%",
+        wastePct: "7.1%",
+        soldPct: "92.9%",
+        soldArc: "221.8 238.8",
+        wasteArc: "17.0 238.8",
+        wasteOffset: "-221.8",
+        saved: "CHF 1,716",
+        net: "CHF 1,422",
+        roi: "5.8x",
+        note: "6-month cumulative avoided waste · <strong>CHF 1,422 net</strong>"
+      },
+      "1y": {
+        labels: ["Jan", "Apr", "Jul", "Oct", "Dec"],
+        salesPts: "52,58 112,68 172,46 232,36 292,28",
+        areaPts: "52,102 52,58 112,68 172,46 232,36 292,28 292,102",
+        wastePts: "52,82 112,85 172,88 232,91 292,93",
+        badge: "+15%",
+        wastePct: "6.4%",
+        soldPct: "93.6%",
+        soldArc: "223.5 238.8",
+        wasteArc: "15.3 238.8",
+        wasteOffset: "-223.5",
+        saved: "CHF 3,432",
+        net: "CHF 2,844",
+        roi: "5.8x",
+        note: "Annualized savings vs CHF 588 Pro plan · <strong>CHF 2,844 net</strong>"
+      }
+    };
+
     const productData = {
       croissant: {
         label: "Croissants au Beurre",
@@ -1100,12 +1907,97 @@
     };
 
     let activeProduct = "croissant";
+    let ocrAdded = false;
 
     function openTab(tabName) {
-      ["home", "expiry", "ai", "hygiene"].forEach(t => {
+      ["home", "insights", "expiry", "ai", "hygiene"].forEach(t => {
         document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
         document.getElementById("b-" + t).classList.toggle("active", t === tabName);
       });
+    }
+
+    function openStockView(subTab) {
+      openTab("expiry");
+      switchStockTab(subTab);
+    }
+
+    function switchStockTab(subTab) {
+      ["expiry", "shop", "lab"].forEach(name => {
+        document.getElementById("st-panel-" + name).classList.toggle("hidden", name !== subTab);
+        document.getElementById("st-btn-" + name).classList.toggle("active", name === subTab);
+      });
+    }
+
+    function setAnalyticsPeriod(key) {
+      ["1m", "3m", "6m", "1y"].forEach(p => {
+        document.getElementById("p-" + p).classList.toggle("active", p === key);
+      });
+      const d = analyticsPeriods[key];
+      document.getElementById("sales-line").setAttribute("points", d.salesPts);
+      document.getElementById("sales-area").setAttribute("points", d.areaPts);
+      document.getElementById("waste-line").setAttribute("points", d.wastePts);
+      document.getElementById("trend-badge").textContent = d.badge;
+
+      d.labels.forEach((lbl, idx) => {
+        document.getElementById("xl-" + (idx + 1)).textContent = lbl;
+      });
+
+      document.getElementById("donut-center-pct").textContent = d.wastePct;
+      document.getElementById("donut-sold-val").textContent = d.soldPct;
+      document.getElementById("donut-waste-val").textContent = d.wastePct;
+      document.getElementById("donut-sold-arc").setAttribute("stroke-dasharray", d.soldArc);
+      document.getElementById("donut-waste-arc").setAttribute("stroke-dasharray", d.wasteArc);
+      document.getElementById("donut-waste-arc").setAttribute("stroke-dashoffset", d.wasteOffset);
+      document.getElementById("donut-chf-note").innerHTML = d.note;
+
+      document.getElementById("kpi-saved").textContent = d.saved;
+      document.getElementById("kpi-net").textContent = d.net;
+      document.getElementById("kpi-roi").textContent = d.roi;
+    }
+
+    function scanOcrDemo() {
+      if (ocrAdded) return;
+      ocrAdded = true;
+
+      // Add to Expiring This Week group
+      const weekGroup = document.getElementById("week-group");
+      const div = document.createElement("div");
+      div.className = "expiry-item";
+      div.innerHTML = `
+        <div>
+          <strong>Crème Entière Gruyère (#OCR-77) · 10 L</strong>
+          <small>Ingredient · CHF 68 · Scanned via invoice OCR (3d left)</small>
+        </div>
+        <span class="chip amber">3d left</span>
+      `;
+      weekGroup.appendChild(div);
+
+      // Also add to Laboratory stock table
+      const labBody = document.getElementById("lab-table-body");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>
+          <span class="tbl-prod-name">Crème Entière (#OCR-77)</span>
+          <span class="tbl-prod-sub">OCR invoice · Cold room #1</span>
+        </td>
+        <td><strong>10 L</strong></td>
+        <td><span class="chip amber">3d left</span></td>
+      `;
+      labBody.appendChild(tr);
+
+      document.getElementById("ocr-msg").textContent = "Invoice OCR added: Crème Entière Gruyère (#OCR-77)";
+    }
+
+    function applyRecommendation(key, newQty) {
+      productData[key].planned = newQty;
+      document.getElementById("done-" + key).textContent = newQty + " u";
+      document.getElementById("edit-" + key).textContent = newQty + " u";
+
+      const btn = document.getElementById("rec-btn-" + key);
+      btn.textContent = "Applied (" + newQty + " u)";
+      btn.classList.add("applied");
+
+      selectProduct(key);
     }
 
     function selectProduct(key) {
@@ -1122,10 +2014,6 @@
       document.getElementById("peak-callout").textContent = p.peakCallout;
       document.getElementById("avg-line").setAttribute("points", p.avgPoints);
       document.getElementById("fc-line").setAttribute("points", p.fcPoints);
-
-      document.getElementById("pt-06").setAttribute("cy", p.y06);
-      document.getElementById("pt-10").setAttribute("cy", p.y10);
-      document.getElementById("pt-pk").setAttribute("cy", p.ypk);
 
       document.getElementById("lbl-u-06").setAttribute("y", p.y06 - 7);
       document.getElementById("lbl-u-06").textContent = p.u06 + " u";
@@ -1172,6 +2060,16 @@
       });
 
       document.getElementById("hygiene-badge").textContent = checkedCount + " / " + cases.length + " Checked";
+      const auditChip = document.getElementById("audit-status-chip");
+      if (checkedCount === cases.length) {
+        auditChip.textContent = "Audit Ready";
+        auditChip.classList.remove("blue");
+        auditChip.classList.add("green");
+      } else {
+        auditChip.textContent = (cases.length - checkedCount) + " Pending";
+        auditChip.classList.remove("green");
+        auditChip.classList.add("blue");
+      }
     }
 
     function openOwnerModal() {

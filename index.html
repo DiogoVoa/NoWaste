@@ -71,22 +71,9 @@
       flex-shrink: 0;
     }
 
-    .brand-wrap {
-      min-width: 0;
-    }
-
-    .brand-wrap .brand {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      line-height: 1.1;
-    }
-
-    .brand-wrap .sub {
-      font-size: 11.5px;
-      opacity: 0.9;
-      margin-top: 3px;
-    }
+    .brand-wrap { min-width: 0; }
+    .brand-wrap .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.1; }
+    .brand-wrap .sub { font-size: 11.5px; opacity: 0.9; margin-top: 3px; }
 
     .user-btn {
       display: flex;
@@ -121,20 +108,9 @@
       flex-shrink: 0;
     }
 
-    .user-meta {
-      text-align: left;
-      line-height: 1.15;
-    }
-
-    .user-meta strong {
-      display: block;
-      font-size: 11.5px;
-    }
-
-    .user-meta span {
-      font-size: 10px;
-      opacity: 0.88;
-    }
+    .user-meta { text-align: left; line-height: 1.15; }
+    .user-meta strong { display: block; font-size: 11.5px; }
+    .user-meta span { font-size: 10px; opacity: 0.88; }
 
     /* SCROLL AREA */
     .scroll-area {
@@ -162,10 +138,7 @@
       margin-bottom: 8px;
     }
 
-    .card-head > div {
-      min-width: 0;
-      flex: 1;
-    }
+    .card-head > div { min-width: 0; flex: 1; }
 
     .card-title {
       margin: 0;
@@ -182,6 +155,7 @@
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .chip.green { background: var(--green-soft); color: var(--green-dark); }
@@ -189,6 +163,193 @@
     .chip.red { background: var(--red-soft); color: var(--red); }
     .chip.blue { background: var(--blue-soft); color: var(--blue); }
 
+    /* CONTEXT SIGNALS */
+    .context-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ctx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+    }
+
+    .ctx-sun { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .ctx-market { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+    .ctx-data { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .ctx-meteo { background: #dcfce7; color: #14532d; border-color: #86efac; }
+
+    /* CHART BOX */
+    .chart-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* HIGHLIGHTED PRODUCT LIST CASE */
+    .product-case {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .product-case-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .product-card {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .product-card:last-child { margin-bottom: 0; }
+
+    .product-card.selected {
+      background: #f0fdf4;
+      border-color: var(--green);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .prod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prod-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .prod-qty-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      flex-wrap: wrap;
+    }
+
+    .prod-qty-pill {
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 7px;
+    }
+
+    .prod-insight {
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .approved-subtle {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--green-dark);
+      background: #dcfce7;
+      padding: 2px 7px;
+      border-radius: 999px;
+      opacity: 0.9;
+    }
+
+    .action-bar {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 2px 6px;
+    }
+
+    .qty-stepper button {
+      border: 0;
+      background: #f1f5f9;
+      color: var(--ink);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-stepper span {
+      min-width: 34px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .confirm-btn {
+      border: 0;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    /* KPI / EXPIRY / HYGIENE */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -209,7 +370,6 @@
     .kpi-val { font-size: 15px; font-weight: 800; }
     .kpi-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-    /* EXPIRY GROUPS */
     .expiry-group {
       border-radius: 14px;
       padding: 10px 11px;
@@ -218,21 +378,9 @@
     }
 
     .expiry-group:last-child { margin-bottom: 0; }
-
-    .group-today {
-      background: #fff5f5;
-      border-color: var(--red-border);
-    }
-
-    .group-week {
-      background: #fffbeb;
-      border-color: var(--amber-border);
-    }
-
-    .group-safe {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-    }
+    .group-today { background: #fff5f5; border-color: var(--red-border); }
+    .group-week { background: #fffbeb; border-color: var(--amber-border); }
+    .group-safe { background: #f0fdf4; border-color: #bbf7d0; }
 
     .group-header {
       display: flex;
@@ -261,19 +409,9 @@
       border: 1px solid rgba(15, 23, 42, 0.06);
     }
 
-    .expiry-item > div {
-      min-width: 0;
-      flex: 1;
-    }
+    .expiry-item > div { min-width: 0; flex: 1; }
+    .expiry-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
 
-    .expiry-item small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 2px;
-    }
-
-    /* HYGIENE CHECK / CASE */
     .hygiene-case {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
@@ -325,12 +463,7 @@
       font-size: 12.5px;
     }
 
-    .list-row > span,
-    .list-row > div {
-      min-width: 0;
-      flex: 1;
-    }
-
+    .list-row > span, .list-row > div { min-width: 0; flex: 1; }
     .list-row:last-child { border-bottom: 0; }
     .muted { color: var(--muted); font-size: 11.5px; }
     .hidden { display: none !important; }
@@ -398,12 +531,8 @@
     /* EXECUTIVE USER MODAL */
     .modal-backdrop {
       position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; right: 0; bottom: 0; left: 0;
+      width: 100%; height: 100%;
       background: rgba(9, 15, 26, 0.68);
       backdrop-filter: blur(3px);
       display: flex;
@@ -422,12 +551,6 @@
       border-radius: 28px 28px 0 0;
       padding: 16px 15px 22px;
       box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35);
-      animation: slideUp 0.2s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0.75; }
-      to { transform: translateY(0); opacity: 1; }
     }
 
     .hero-roi {
@@ -509,34 +632,27 @@
           <svg viewBox="0 0 320 124" width="100%" height="124">
             <line x1="38" y1="96" x2="310" y2="96" stroke="#e2e8f0" stroke-width="1"/>
             <text x="33" y="99" font-size="9.5" fill="#64748b" text-anchor="end">CHF 0</text>
-
             <line x1="38" y1="60" x2="310" y2="60" stroke="#f1f5f9" stroke-width="1"/>
             <text x="33" y="63" font-size="9.5" fill="#64748b" text-anchor="end">CHF 40</text>
-
             <line x1="38" y1="24" x2="310" y2="24" stroke="#f1f5f9" stroke-width="1"/>
             <text x="33" y="27" font-size="9.5" fill="#64748b" text-anchor="end">CHF 80</text>
 
-            <!-- Mon -->
             <rect x="52" y="44" width="13" height="52" rx="4" fill="#f87171"/>
             <rect x="67" y="60" width="13" height="36" rx="4" fill="#16a34a"/>
             <text x="66" y="112" font-size="10" fill="#64748b" text-anchor="middle">Mon</text>
 
-            <!-- Tue -->
             <rect x="102" y="50" width="13" height="46" rx="4" fill="#f87171"/>
             <rect x="117" y="64" width="13" height="32" rx="4" fill="#16a34a"/>
             <text x="116" y="112" font-size="10" fill="#64748b" text-anchor="middle">Tue</text>
 
-            <!-- Wed -->
             <rect x="152" y="38" width="13" height="58" rx="4" fill="#f87171"/>
             <rect x="167" y="55" width="13" height="41" rx="4" fill="#16a34a"/>
             <text x="166" y="112" font-size="10" fill="#64748b" text-anchor="middle">Wed</text>
 
-            <!-- Thu -->
             <rect x="202" y="52" width="13" height="44" rx="4" fill="#f87171"/>
             <rect x="217" y="65" width="13" height="31" rx="4" fill="#16a34a"/>
             <text x="216" y="112" font-size="10" fill="#64748b" text-anchor="middle">Thu</text>
 
-            <!-- Wknd -->
             <rect x="252" y="26" width="13" height="70" rx="4" fill="#f87171"/>
             <rect x="267" y="47" width="13" height="49" rx="4" fill="#16a34a"/>
             <text x="266" y="112" font-size="10" fill="#64748b" text-anchor="middle">Wknd</text>
@@ -635,35 +751,127 @@
         </div>
       </div>
 
-      <!-- 3. AI FORECAST & HUMAN CONTROL -->
+      <!-- 3. AI PREP & DEMAND FORECAST (INTERACTIVE WITH PRODUCT LIST) -->
       <div id="view-ai" class="hidden">
         <div class="card">
           <div class="card-head">
-            <div><h3 class="card-title">AI Prep & Demand Forecast</h3></div>
+            <div><h3 class="card-title">AI Prep & Sales History</h3></div>
             <span class="chip green">Human-in-the-Loop</span>
           </div>
-          <p class="muted" style="margin:0 0 8px;">15°C Sunny · Saturday Market · POS + OCR + MeteoSwiss</p>
-          <svg viewBox="0 0 320 90" width="100%" height="90">
-            <polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"
-              points="20,70 85,63 150,50 215,56 285,32"/>
-            <polyline fill="none" stroke="#16a34a" stroke-width="3"
-              points="20,66 85,56 150,42 215,47 285,24"/>
-            <circle cx="285" cy="24" r="5" fill="#16a34a"/>
-            <text x="20" y="85" font-size="10" fill="#64748b">06h</text>
-            <text x="150" y="85" font-size="10" fill="#64748b" text-anchor="middle">10h</text>
-            <text x="285" y="85" font-size="10" fill="#64748b" text-anchor="end">Peak</text>
-          </svg>
-          <div class="list-row">
-            <div><strong>Croissants au Beurre</strong><div class="muted">AI: 120 u · Owner approved: 115 u</div></div>
-            <span class="chip green">Approved</span>
+
+          <div class="context-strip">
+            <span class="ctx-badge ctx-sun">☀️ 15°C Sunny</span>
+            <span class="ctx-badge ctx-market">🧺 Saturday Market</span>
+            <span class="ctx-badge ctx-data">🧾 POS + OCR</span>
+            <span class="ctx-badge ctx-meteo">🌦️ MeteoSwiss</span>
           </div>
-          <div class="list-row">
-            <div><strong>Pains au Chocolat</strong><div class="muted">AI: 95 u · Market uplift +12%</div></div>
-            <span class="chip blue">Editable</span>
+
+          <div class="chart-box">
+            <div class="chart-legend">
+              <span id="chart-product-label" style="color:var(--ink);font-weight:800;">Croissants au Beurre</span>
+              <span>
+                <span class="legend-dot" style="background:#94a3b8;"></span>Avg day
+                <span class="legend-dot" style="background:#16a34a;margin-left:6px;"></span>Today forecast
+              </span>
+            </div>
+
+            <svg id="product-chart-svg" viewBox="0 0 320 128" width="100%" height="128">
+              <rect id="peak-band" x="228" y="8" width="72" height="92" rx="10" fill="#dcfce7" opacity="0.75"/>
+              <text id="peak-callout" x="264" y="21" font-size="9.5" font-weight="800" fill="#14532d" text-anchor="middle">PEAK · 58 u</text>
+
+              <line x1="16" y1="98" x2="304" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+
+              <polyline id="avg-line" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"
+                points="44,78 154,60 264,38"/>
+
+              <polyline id="fc-line" fill="none" stroke="#16a34a" stroke-width="3"
+                points="44,72 154,50 264,29"/>
+
+              <circle id="pt-06" cx="44" cy="72" r="4" fill="#16a34a"/>
+              <circle id="pt-10" cx="154" cy="50" r="4" fill="#16a34a"/>
+              <circle id="pt-pk" cx="264" cy="29" r="5.5" fill="#14532d"/>
+
+              <text id="lbl-u-06" x="44" y="64" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">26 u</text>
+              <text id="lbl-u-10" x="154" y="42" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">36 u</text>
+              <text id="lbl-u-pk" x="264" y="45" font-size="9.5" font-weight="800" fill="#14532d" text-anchor="middle">58 u</text>
+
+              <text x="44" y="114" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">06h</text>
+              <text x="154" y="114" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">10h</text>
+              <text id="lbl-t-pk" x="264" y="114" font-size="10" font-weight="800" fill="#14532d" text-anchor="middle">Peak (11h)</text>
+            </svg>
           </div>
-          <div class="list-row">
-            <div><strong>Tartelette Saison</strong><div class="muted">AI: 24 u · Unsold protection cap</div></div>
-            <span class="chip amber">Review</span>
+
+          <div class="product-case">
+            <div class="product-case-head">
+              <span>Products · Tap to inspect chart</span>
+              <span style="font-size:10.5px;color:var(--green-dark);">Active selection highlighted</span>
+            </div>
+
+            <div class="product-card selected" id="prod-card-croissant" onclick="selectProduct('croissant')">
+              <div class="prod-top">
+                <span class="prod-name">Croissants au Beurre</span>
+                <span class="approved-subtle">Approved</span>
+              </div>
+              <div class="prod-qty-line">
+                <span class="prod-qty-pill">AI suggested: <strong id="sug-croissant">120 u</strong></span>
+                <span class="prod-qty-pill" style="background:#dcfce7;color:#14532d;">Planned: <strong id="done-croissant">115 u</strong></span>
+              </div>
+              <div class="prod-insight">
+                Owner trimmed 5 u for safer morning margin; peak sales hit between 10h and 11h.
+              </div>
+              <div class="action-bar" onclick="event.stopPropagation()">
+                <div class="qty-stepper">
+                  <button type="button" onclick="stepQty('croissant', -5)">-</button>
+                  <span id="edit-croissant">115 u</span>
+                  <button type="button" onclick="stepQty('croissant', 5)">+</button>
+                </div>
+                <button class="confirm-btn" type="button" onclick="confirmQty('croissant')">Save Plan</button>
+              </div>
+            </div>
+
+            <div class="product-card" id="prod-card-pain" onclick="selectProduct('pain')">
+              <div class="prod-top">
+                <span class="prod-name">Pains au Chocolat</span>
+                <span class="chip amber">Check uplift</span>
+              </div>
+              <div class="prod-qty-line">
+                <span class="prod-qty-pill">AI suggested: <strong id="sug-pain">112 u</strong></span>
+                <span class="prod-qty-pill">Owner set: <strong id="done-pain">95 u</strong></span>
+              </div>
+              <div class="prod-insight">
+                Owner set 95 u, but past 1st Saturdays of the month show an <strong>+18% sales lift</strong>.
+              </div>
+              <div class="action-bar" onclick="event.stopPropagation()">
+                <div class="qty-stepper">
+                  <button type="button" onclick="stepQty('pain', -5)">-</button>
+                  <span id="edit-pain">95 u</span>
+                  <button type="button" onclick="stepQty('pain', 5)">+</button>
+                </div>
+                <button class="confirm-btn" type="button" onclick="confirmQty('pain')">Save Plan</button>
+              </div>
+            </div>
+
+            <div class="product-card" id="prod-card-tarte" onclick="selectProduct('tarte')">
+              <div class="prod-top">
+                <span class="prod-name">Tartelette Saison</span>
+                <span class="chip blue">Low-waste cap</span>
+              </div>
+              <div class="prod-qty-line">
+                <span class="prod-qty-pill">AI suggested: <strong id="sug-tarte">24 u</strong></span>
+                <span class="prod-qty-pill">Owner set: <strong id="done-tarte">24 u</strong></span>
+              </div>
+              <div class="prod-insight">
+                Capped at 24 u because afternoon unsold risk rises when temp exceeds 14°C.
+              </div>
+              <div class="action-bar" onclick="event.stopPropagation()">
+                <div class="qty-stepper">
+                  <button type="button" onclick="stepQty('tarte', -2)">-</button>
+                  <span id="edit-tarte">24 u</span>
+                  <button type="button" onclick="stepQty('tarte', 2)">+</button>
+                </div>
+                <button class="confirm-btn" type="button" onclick="confirmQty('tarte')">Save Plan</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -687,7 +895,7 @@
                 <input type="checkbox" class="h-check" checked onchange="syncHygiene()" />
                 <span>Fridge #1 & #2 temp verified (0°C–4°C)</span>
               </div>
-              <span class="chip green">OK</span>
+              <span class="chip green h-chip">OK</span>
             </label>
 
             <label class="check-case">
@@ -695,7 +903,7 @@
                 <input type="checkbox" class="h-check" checked onchange="syncHygiene()" />
                 <span>FIFO labels applied to Red/Amber stock</span>
               </div>
-              <span class="chip green">OK</span>
+              <span class="chip green h-chip">OK</span>
             </label>
 
             <label class="check-case">
@@ -703,7 +911,7 @@
                 <input type="checkbox" class="h-check" checked onchange="syncHygiene()" />
                 <span>Prep tables & utensils sanitized</span>
               </div>
-              <span class="chip green">OK</span>
+              <span class="chip green h-chip">OK</span>
             </label>
 
             <label class="check-case">
@@ -711,7 +919,7 @@
                 <input type="checkbox" class="h-check" onchange="syncHygiene()" />
                 <span>Supplier batch & cleaning binder signed</span>
               </div>
-              <span class="chip amber">Pending</span>
+              <span class="chip amber h-chip">Pending</span>
             </label>
           </div>
         </div>
@@ -798,6 +1006,50 @@
   </div>
 
   <script>
+    const productData = {
+      croissant: {
+        label: "Croissants au Beurre",
+        suggested: 120,
+        planned: 115,
+        u06: 26,
+        u10: 36,
+        upk: 58,
+        peakTime: "Peak (11h)",
+        peakCallout: "PEAK · 58 u",
+        avgPoints: "44,82 154,66 264,46",
+        fcPoints: "44,74 154,52 264,31",
+        y06: 74, y10: 52, ypk: 31
+      },
+      pain: {
+        label: "Pains au Chocolat",
+        suggested: 112,
+        planned: 95,
+        u06: 22,
+        u10: 41,
+        upk: 49,
+        peakTime: "Peak (10h–11h)",
+        peakCallout: "PEAK · 49 u",
+        avgPoints: "44,84 154,62 264,52",
+        fcPoints: "44,78 154,44 264,36",
+        y06: 78, y10: 44, ypk: 36
+      },
+      tarte: {
+        label: "Tartelette Saison",
+        suggested: 24,
+        planned: 24,
+        u06: 4,
+        u10: 8,
+        upk: 12,
+        peakTime: "Peak (12h)",
+        peakCallout: "PEAK · 12 u",
+        avgPoints: "44,88 154,76 264,66",
+        fcPoints: "44,84 154,68 264,56",
+        y06: 84, y10: 68, ypk: 56
+      }
+    };
+
+    let activeProduct = "croissant";
+
     function openTab(tabName) {
       ["home", "expiry", "ai", "hygiene"].forEach(t => {
         document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
@@ -805,10 +1057,70 @@
       });
     }
 
+    function selectProduct(key) {
+      activeProduct = key;
+      ["croissant", "pain", "tarte"].forEach(k => {
+        document.getElementById("prod-card-" + k).classList.toggle("selected", k === key);
+      });
+      renderProductChart();
+    }
+
+    function renderProductChart() {
+      const p = productData[activeProduct];
+      document.getElementById("chart-product-label").textContent = p.label;
+      document.getElementById("peak-callout").textContent = p.peakCallout;
+      document.getElementById("avg-line").setAttribute("points", p.avgPoints);
+      document.getElementById("fc-line").setAttribute("points", p.fcPoints);
+
+      document.getElementById("pt-06").setAttribute("cy", p.y06);
+      document.getElementById("pt-10").setAttribute("cy", p.y10);
+      document.getElementById("pt-pk").setAttribute("cy", p.ypk);
+
+      document.getElementById("lbl-u-06").setAttribute("y", p.y06 - 7);
+      document.getElementById("lbl-u-06").textContent = p.u06 + " u";
+
+      document.getElementById("lbl-u-10").setAttribute("y", p.y10 - 7);
+      document.getElementById("lbl-u-10").textContent = p.u10 + " u";
+
+      document.getElementById("lbl-u-pk").setAttribute("y", p.ypk + 15);
+      document.getElementById("lbl-u-pk").textContent = p.upk + " u";
+
+      document.getElementById("lbl-t-pk").textContent = p.peakTime;
+    }
+
+    function stepQty(key, delta) {
+      const nextVal = Math.max(0, productData[key].planned + delta);
+      productData[key].planned = nextVal;
+      document.getElementById("edit-" + key).textContent = nextVal + " u";
+    }
+
+    function confirmQty(key) {
+      const val = productData[key].planned;
+      document.getElementById("done-" + key).textContent = val + " u";
+      selectProduct(key);
+    }
+
     function syncHygiene() {
-      const boxes = [...document.querySelectorAll(".h-check")];
-      const checked = boxes.filter(b => b.checked).length;
-      document.getElementById("hygiene-badge").textContent = checked + " / " + boxes.length + " Checked";
+      const cases = [...document.querySelectorAll(".check-case")];
+      let checkedCount = 0;
+
+      cases.forEach(item => {
+        const box = item.querySelector(".h-check");
+        const badge = item.querySelector(".h-chip");
+
+        if (box.checked) {
+          checkedCount++;
+          badge.textContent = "OK";
+          badge.classList.remove("amber");
+          badge.classList.add("green");
+        } else {
+          badge.textContent = "Pending";
+          badge.classList.remove("green");
+          badge.classList.add("amber");
+        }
+      });
+
+      document.getElementById("hygiene-badge").textContent = checkedCount + " / " + cases.length + " Checked";
     }
 
     function openOwnerModal() {
@@ -820,6 +1132,8 @@
         document.getElementById("owner-modal").classList.add("hidden");
       }
     }
+
+    renderProductChart();
   </script>
 </body>
 </html>
